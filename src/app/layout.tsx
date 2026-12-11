@@ -1,28 +1,32 @@
 import type { Metadata } from "next";
-import { Archivo_Black, Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Space_Mono, Ubuntu } from "next/font/google";
 import "./globals.css";
 
-const display = Archivo_Black({
-  weight: "400",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-display-src",
+  variable: "--font-space-grotesk",
+  display: "swap",
+  weight: ["500", "600", "700"],
 });
 
-const sans = Inter({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  variable: "--font-sans-src",
-});
-
-const mono = JetBrains_Mono({
+  variable: "--font-space-mono",
+  display: "swap",
   weight: ["400", "700"],
+});
+
+const ubuntu = Ubuntu({
   subsets: ["latin"],
-  variable: "--font-mono-src",
+  variable: "--font-ubuntu",
+  display: "swap",
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
   title: "OSSIVARA — An Intelligent Universe of Visual Storytelling",
   description:
-    "A script-to-video engine for AI Shorts and Dramas: 13 trainable skills, 4 pipelines, pluggable AI providers and a preview-gated render path. Drop a script, get a film.",
+    "A structured workspace for producing AI Shorts, AI Dramas and experimental AI video — script to finished cut, with modular skills you can train over time.",
 };
 
 export default function RootLayout({
@@ -33,9 +37,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      className={`${spaceGrotesk.variable} ${spaceMono.variable} ${ubuntu.variable} dark scroll-smooth`}
     >
-      <body className="bg-void font-sans text-white antialiased overflow-x-hidden">
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+          rel="stylesheet"
+        />
+      </head>
+      <body className={`${ubuntu.className} bg-dark-surface text-dark-on-surface antialiased overflow-x-hidden`}>
         {children}
       </body>
     </html>

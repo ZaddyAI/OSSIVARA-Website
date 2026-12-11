@@ -1,24 +1,28 @@
 import Nav from "@/components/Nav";
-import { Hero, Marquee } from "@/components/Hero";
-import Demo from "@/components/Demo";
+import Hero from "@/components/Hero";
+import VideoShowcase from "@/components/VideoShowcase";
 import Features from "@/components/Features";
 import Engine from "@/components/Engine";
-import Skills from "@/components/Skills";
+import SkillsAndPipelines from "@/components/SkillsAndPipelines";
+import PatchNotes from "@/components/PatchNotes";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
+import RevealObserver from "@/components/RevealObserver";
 
 export default function Home() {
   return (
-    <>
-      <Nav />
-      <main>
+    <Nav>
+      <RevealObserver />
+      <main className="flex-1">
         <Hero />
-        <Marquee />
-        <Demo />
-        <Features />
+        <VideoShowcase />
         <Engine />
-        <Skills />
+        <Features />
+        <SkillsAndPipelines />
+        <PatchNotes />
       </main>
       <Footer />
-    </>
+      <BackToTop />
+    </Nav>
   );
 }
