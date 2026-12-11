@@ -5,7 +5,6 @@
 
 export const SITE_META = {
   version: "v1.0.0",
-  build: "BUILD 1.0.0",
   copyright: "© 2026 OSSIVARA",
 };
 
@@ -23,25 +22,16 @@ export const SECTIONS = [
 
 export const DEMO_FILM = {
   title: "The Little Star That Couldn't Shine",
-  meta: "01:04 • 16:9 PRESENTATION • 30FPS",
-  sourceMeta: "9:16 SOURCE · 720×1280 · 19 SHOTS",
   video: "/demo/the-little-star-16x9.mp4",
-  sourceVideo: "/demo/the-little-star.mp4",
   poster: "/stills/hero-poster-16x9.jpg",
 };
 
 export const HERO = {
-  statusLabel: "FIRST RESULT",
-  statusMeta: SITE_META.build,
-  headline: "OSSIVARA",
+  headline: "Turn a script into a finished AI film.",
   body:
-    "An intelligent universe of visual storytelling — a structured workspace for producing AI Shorts, AI Dramas and experimental AI video, paired with modular skills you can train over time.",
-  captionLine1:
-    "The Little Star That Couldn't Shine — a 64-second Short with full neural narration, produced end-to-end by the OSSIVARA engine and Remotion.",
-  captionRange: "4 CHAPTERS",
-  ctaPrimary: "Play Demo Film",
-  ctaSecondary: "View Patch Notes",
-  film: DEMO_FILM,
+    "A structured workspace for AI Shorts, Dramas and experimental video, with skills you can train over time.",
+  ctaPrimary: "Get Started",
+  ctaSecondary: "Watch the Demo",
   chapters: [
     {
       id: "the-little-star",
@@ -242,66 +232,79 @@ export const SKILLS_PIPELINES_SECTION = {
   skills: [
     {
       id: "viral-shorts-scripting",
+      title: "Viral Shorts Scripting",
       name: "viral-shorts-scripting",
       body: "High-retention vertical Short scripts with 0–3s hooks, visual beat timing and payoff endings.",
     },
     {
       id: "ai-drama-direction",
+      title: "AI Drama Direction",
       name: "ai-drama-direction",
       body: "Narrative AI dramas with scene breakdowns, dialogue subtext, emotional pacing and cliffhangers.",
     },
     {
       id: "visual-prompt-craft",
+      title: "Visual Prompt Craft",
       name: "visual-prompt-craft",
       body: "Model-ready image and video prompts with camera motion, lighting and style tokens.",
     },
     {
       id: "character-consistency",
+      title: "Character Consistency",
       name: "character-consistency",
       body: "Locked faces, outfits, proportions and visual identity across every shot and episode.",
     },
     {
       id: "audio-and-voice-design",
+      title: "Audio and Voice Design",
       name: "audio-and-voice-design",
       body: "Voiceovers, dialogue, lip-sync prep, music cues and SFX layering for shorts and dramas.",
     },
     {
       id: "post-edit-and-assembly",
+      title: "Post-Edit and Assembly",
       name: "post-edit-and-assembly",
       body: "Clip assembly, audio muxing, subtitles, color and final exports with FFmpeg.",
     },
     {
       id: "create-video-from-script",
+      title: "Create Video from Script",
       name: "create-video-from-script",
       body: "The universal orchestrator: scripts/ in, a fully scaffolded project folder out.",
     },
     {
       id: "lemo-opuscar",
+      title: "Lemo-Opuscar",
       name: "lemo-opuscar",
       body: "Films made entirely in code across 99 Lemo-Opuscar visual styles.",
     },
     {
       id: "zelva-story-video",
+      title: "Zelva Story Video",
       name: "zelva-story-video",
       body: "90–105s hand-drawn 2D story Shorts: topic → script → 8s prompts → assembly.",
     },
     {
       id: "reference-media-analysis",
+      title: "Reference Media Analysis",
       name: "reference-media-analysis",
       body: "Composition, lighting, palette and shot breakdowns from image and video references.",
     },
     {
       id: "reference-audio-analysis",
+      title: "Reference Audio Analysis",
       name: "reference-audio-analysis",
       body: "Stable voice traits vs. performance from audio references — authorized voices only.",
     },
     {
       id: "scene-and-camera-continuity",
+      title: "Scene and Camera Continuity",
       name: "scene-and-camera-continuity",
       body: "Continuity ledger: character state, props, lighting, shot size and screen direction.",
     },
     {
       id: "quality-control",
+      title: "Quality Control",
       name: "quality-control",
       body: "Technical checks on media, audio and subtitles before preview and export.",
     },
@@ -314,14 +317,15 @@ export const FOOTER = {
   brandName: "OSSIVARA STUDIO",
   brandDesc: "An intelligent universe of visual storytelling.",
   links: [
-    { label: "SHOWCASE", href: "#showcase" },
-    { label: "PIPELINE", href: "#skills-pipelines" },
-    { label: "PATCH NOTES", href: "#patch-notes" },
+    { label: "DEMOS", href: "/#showcase" },
+    { label: "ENGINE", href: "/#engine" },
+    { label: "SKILLS", href: "/#skills-pipelines" },
+    { label: "PATCH NOTES", href: "/#patch-notes" },
+    { label: "GITHUB", href: "https://github.com/ZaddyAI/OSSIVARA-Website" },
   ],
 };
 
 export const CHANGELOG_SECTION = {
   eyebrow: "05 // CHANGELOG",
   headline: "Patch Notes & Dev Updates",
-  hint: "CLICK ANY ENTRY TO INSPECT",
 };

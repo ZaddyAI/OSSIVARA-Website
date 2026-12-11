@@ -99,8 +99,8 @@ export default function VideoPlayer({
           aria-label={`Play ${engine.track.title}`}
           className="absolute inset-0 flex items-center justify-center"
         >
-          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-dark-primary hover:text-dark-on-primary">
-            <Icon name="play_arrow" className="text-[32px]" />
+          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-dark-primary hover:text-dark-on-primary">
+            <Icon name="play_arrow" className="text-[26px]" />
           </span>
         </button>
       )}
@@ -168,9 +168,6 @@ export default function VideoPlayer({
     </div>
   ) : null;
 
-  const prevIndex = (engine.active - 1 + tracks.length) % tracks.length;
-  const nextIndex = (engine.active + 1) % tracks.length;
-
   const onGalleryPointerDown = (event: { clientX: number }) => {
     dragStartX.current = event.clientX;
     dragMoved.current = false;
@@ -194,8 +191,26 @@ export default function VideoPlayer({
       <div className="video-stage relative overflow-hidden rounded-lg border border-dark-outline-variant bg-[#09090b] transition-colors duration-200 hover:border-dark-primary/60">
         <div className="relative">
           {gallery ? (
+            <>
+              <div className="flex flex-wrap justify-center gap-gutter-xs px-gutter-md pt-gutter-md sm:px-gutter-lg">
+                {tracks.map((track, index) => (
+                  <button
+                    key={track.id}
+                    type="button"
+                    onClick={() => engine.select(index)}
+                    aria-pressed={index === engine.active}
+                    className={
+                      index === engine.active
+                        ? "rounded-full bg-dark-primary px-gutter-md py-2 font-label text-[10px] uppercase tracking-wider text-dark-on-primary transition-colors duration-200"
+                        : "rounded-full border border-dark-outline-variant px-gutter-md py-2 font-label text-[10px] uppercase tracking-wider text-dark-on-surface-variant transition-colors duration-200 hover:border-dark-primary hover:text-dark-primary"
+                    }
+                  >
+                    {track.title}
+                  </button>
+                ))}
+              </div>
             <div
-              className="relative flex h-[300px] cursor-grab items-center justify-center overflow-hidden touch-pan-y active:cursor-grabbing sm:h-[400px]"
+              className="relative mt-gutter-sm flex h-[300px] cursor-grab items-center justify-center overflow-hidden touch-pan-y active:cursor-grabbing sm:h-[360px]"
               onPointerDown={onGalleryPointerDown}
               onPointerUp={onGalleryPointerUp}
               onClickCapture={(event) => {
@@ -206,33 +221,6 @@ export default function VideoPlayer({
                 }
               }}
             >
-              {tracks.length > 1 &&
-                [
-                  { track: tracks[prevIndex], index: prevIndex, side: "left" as const },
-                  { track: tracks[nextIndex], index: nextIndex, side: "right" as const },
-                ].map(({ track, index, side }) => (
-                  <button
-                    key={side}
-                    type="button"
-                    onClick={() => engine.select(index)}
-                    aria-label={`Switch to ${track.title}`}
-                    className={`group absolute top-1/2 z-0 -translate-y-1/2 overflow-hidden rounded-md border border-white/10 bg-black opacity-70 transition-all duration-300 hover:border-dark-primary/60 hover:opacity-100 ${
-                      side === "left" ? "left-0 -translate-x-[35%]" : "right-0 translate-x-[35%]"
-                    } ${
-                      track.aspect === "9:16"
-                        ? "aspect-[9/16] h-[58%] w-auto"
-                        : "aspect-video w-[34%] max-w-[170px]"
-                    }`}
-                  >
-                    <img
-                      src={track.poster}
-                      alt=""
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <span className="absolute inset-0 bg-black/35" aria-hidden="true" />
-                  </button>
-                ))}
 
               <div
                 key={`${engine.active}-${engine.track.src}`}
@@ -245,6 +233,7 @@ export default function VideoPlayer({
                 {video}
               </div>
             </div>
+            </>
           ) : (
             <div className="flex items-center justify-center px-gutter-md pb-gutter-md pt-gutter-lg sm:px-gutter-lg sm:pb-gutter-lg">
               <div
@@ -383,8 +372,8 @@ function CinemaOverlay({
             aria-label={`Play ${engine.track.title}`}
             className="absolute inset-0 flex items-center justify-center"
           >
-            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-dark-primary hover:text-dark-on-primary">
-              <Icon name="play_arrow" className="text-[32px]" />
+            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-dark-primary hover:text-dark-on-primary">
+              <Icon name="play_arrow" className="text-[26px]" />
             </span>
           </button>
         )}

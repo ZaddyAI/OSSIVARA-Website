@@ -7,7 +7,6 @@ export interface PatchMedia {
   label: string;
   src: string;
   poster: string;
-  meta: string;
   portrait?: boolean;
 }
 
@@ -28,21 +27,21 @@ export const PATCH_POSTS: Record<string, PatchPost> = {
   "patch-dec-10-jobs": {
     id: "patch-dec-10-jobs",
     category: "patch",
-    title: "PATCH NOTES — DECEMBER 10, 2026",
+    title: "JOB LEDGER, SAFE RETRIES & AUTO-RESUME",
     date: "DEC 10, 2026",
     tag: "PATCH NOTES",
     description:
       "Added: generation-job ledger with safe retries, and auto-resume from the first unfinished stage.",
     subtitle: "OSSIVARA ENGINE • BACKLOGS A + C",
     intro:
-      "2026-12-10 — Engine backlogs A + C implemented: durable job ledger, safe retries, and produce auto-resume.",
+      "Every generation job is now recorded, and production resumes finished work instead of re-running it — failed jobs retry safely, finished stages are never redone.",
     sections: [
       {
         heading: "ADDED — GENERATION-JOB LEDGER (A)",
         items: [
-          "studio/jobs.py — JobLedger over 03_generations/jobs.json: one record per job (job id, scene id, asset type, provider/model, prompt + refs, output path, status pending/running/succeeded/failed/cancelled, retry count, error, timestamps, settings)",
-          "Stage-run records over 03_generations/stages.json: status, attempts, output, model, error, timestamps",
-          "studio/executors/base.py — enriched ExecRequest/ExecResult, optional validate() / default_params() / job_settings() hooks, run_with_jobs() as the common executor seam",
+          "One ledger record per generation job: prompt, references, model, output, status (pending/running/succeeded/failed/cancelled), retry count, error and timestamps",
+          "Stage-run records track status, attempts, output, model, error and timestamps for every pipeline stage",
+          "A common executor seam records every run durably, with validation and default-parameter hooks for each executor",
           "CLI: studio jobs <project> [--failed] [--retry]",
         ],
       },
@@ -51,14 +50,14 @@ export const PATCH_POSTS: Record<string, PatchPost> = {
         items: [
           "A succeeded job is never re-run",
           "Failed jobs retry on the same ledger record; cancelled jobs never auto-run",
-          "retry() refuses succeeded jobs unless force=True",
+          "Retrying refuses succeeded jobs unless forced",
         ],
       },
       {
         heading: "ADDED — AUTO-RESUME (C)",
         items: [
           "produce starts at the first stage that is not succeeded: missing record, crashed running, failed, stale, or deleted/empty output",
-          "Stage records reset automatically when the source script SHA-1 changes, the pipeline changes, or --fresh / --overwrite is passed",
+          "Stage records reset automatically when the source script content changes, the pipeline changes, or --fresh / --overwrite is passed",
           "Re-running an upstream stage marks every later stage stale (regen --stage X included); explicit --only bypasses resume",
         ],
       },
@@ -74,14 +73,14 @@ export const PATCH_POSTS: Record<string, PatchPost> = {
   "dev-update-2": {
     id: "dev-update-2",
     category: "engine",
-    title: "DEVELOPMENT UPDATE #2 — STRUCTURE ALIGNMENT",
+    title: "STRUCTURE ALIGNMENT: 13 SKILLS & ENGINE DOCS",
     date: "DEC 10, 2026",
     tag: "DEV UPDATE #2",
     description:
       "Added: 4 support skills (13 total), engine docs, annotated pipeline examples, voice asset folders and the workspace audit.",
     subtitle: "OSSIVARA WORKSPACE • STRUCTURE ALIGNMENT",
     intro:
-      "2026-12-10 — Structure-alignment pass from the improvement plan: skills, docs, examples, templates and audit.",
+      "Four new skills, engine documentation, annotated pipeline examples and a full workspace audit were added.",
     sections: [
       {
         heading: "ADDED — SKILLS",
@@ -128,19 +127,17 @@ export const PATCH_POSTS: Record<string, PatchPost> = {
       "Added: first finished film — 64.3s final cut with full narration, 16:9 presentation master, animatic v1, stills and demo docs.",
     subtitle: "OSSIVARA DEMO • 19 SHOTS · 720×1280",
     intro:
-      "2026-12-10 — The Little Star That Couldn't Shine added as the first finished result, with final film, presentation master, animatic and stills.",
+      "The Little Star That Couldn't Shine added as the first finished result, with final film, presentation master, animatic and stills.",
     media: [
       {
         label: "Final film",
         src: "/demo/the-little-star-16x9.mp4",
         poster: "/stills/hero-poster-16x9.jpg",
-        meta: "64 SEC · 16:9 PRESENTATION · FULL NARRATION",
       },
       {
         label: "Animatic v1",
         src: "/demo/the-little-star-animatic.mp4",
         poster: "/stills/animatic-poster.jpg",
-        meta: "79 SEC · 9:16 ANIMATIC · 19 SHOTS",
         portrait: true,
       },
     ],
@@ -150,7 +147,7 @@ export const PATCH_POSTS: Record<string, PatchPost> = {
         items: [
           "the-little-star.mp4 — 64.3s, 9:16, 720×1280 @ 30fps, H.264 video + AAC audio, full English narration, 19 shots across six scenes and a closing card",
           "the-little-star-16x9.mp4 — 16:9 presentation master, 1280×720 @ 30fps, 64.3s",
-          "Source script: scripts/TheLittleStar.md; project folder: projects/shorts/The Little Star That Couldnt Shine/",
+          "Source script: TheLittleStar.md, in the Studio scripts folder; project folder: The Little Star That Couldnt Shine (shorts)",
         ],
       },
       {
@@ -158,21 +155,21 @@ export const PATCH_POSTS: Record<string, PatchPost> = {
         items: [
           "the-little-star-animatic.mp4 — animatic v1 (previs), 79.0s, 9:16, 540×960 @ 30fps, 19 shot cards (shot_01–shot_19)",
           "Stills: 01-intro-star, 02-storm-boat, 03-lighthouse, 04-resolution, plus hero and animatic posters",
-          "demo/README.md — specs table, stills gallery, and re-render commands (remotion studio / remotion render src/index.ts TheLittleStar out.mp4)",
+          "Demo docs cover specs, stills and re-render commands (remotion studio / remotion render)",
         ],
       },
       {
         heading: "CHANGED — PRODUCTION PACKAGE & CUT",
         items: [
           "Production package regenerated on OpenRouter after the first Gemini run: refined script, character locks, 19-shot storyboard with generation prompts, voiceover sheet, assembly plan",
-          "Cut assembled in Remotion (05_edit_project/remotion/src/Root.tsx): code-animated beats for sky, star, storm, boat, beacon and harbor; per-shot edge-tts narration on the AAC track",
+          "Cut assembled in Remotion: code-animated beats for sky, star, storm, boat, beacon and harbor; per-shot edge-tts narration on the AAC track",
         ],
       },
       {
         heading: "NOTES",
         items: [
           "v1 music bed intentionally omitted — narration and captions carry the story alone",
-          "Next step: cinematic 3D version — generate clips from 02_storyboard_prompts/prompts.md into 03_generations/ + 04_audio/, then preview → --approve → export",
+          "Next step: cinematic 3D version — generate clips from the storyboard prompts into the project generations and audio folders, then preview → --approve → export",
         ],
       },
     ],
@@ -180,14 +177,14 @@ export const PATCH_POSTS: Record<string, PatchPost> = {
   "dev-update-1": {
     id: "dev-update-1",
     category: "engine",
-    title: "DEVELOPMENT UPDATE #1 — WORKSPACE & ENGINE v0.1",
+    title: "WORKSPACE & ENGINE v0.1",
     date: "DEC 09, 2026",
     tag: "DEV UPDATE #1",
     description:
       "Added: workspace skeleton, first 9 skills, studio engine v0.1 CLI/SDK, 4 pipelines and the bible knowledge base.",
     subtitle: "OSSIVARA STUDIO • WORKSPACE CREATED",
     intro:
-      "2026-12-09 — Workspace created: nine-folder structure, runtime-discovered engine v0.1, first skill batch and knowledge base.",
+      "The workspace starts here: a nine-folder structure, a runtime-discovered engine and the short, drama, video and zelva pipelines.",
     sections: [
       {
         heading: "ADDED — WORKSPACE SKELETON",

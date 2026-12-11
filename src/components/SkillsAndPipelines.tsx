@@ -12,7 +12,7 @@ export default function SkillsAndPipelines() {
   return (
     <section
       id="skills-pipelines"
-      className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section border-b border-dark-outline-variant"
+      className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section border-b border-dark-outline-variant scroll-mt-16"
     >
       <div className="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
         <div className="flex flex-col gap-gutter-xs" data-reveal>
@@ -74,11 +74,16 @@ export default function SkillsAndPipelines() {
             style={delay((index % 3) * 70)}
             className="group bg-dark-surface-container-low border border-dark-outline-variant rounded-sm p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-200 hover:border-dark-primary/60 hover:bg-dark-surface-container"
           >
-            <span className="inline-flex items-center gap-gutter-xs font-label text-label-md text-dark-primary">
+            <span className="flex items-center gap-gutter-xs">
               <span
                 className="h-1 w-1 rounded-full bg-dark-primary/60 transition-transform duration-200 group-hover:scale-150"
                 aria-hidden="true"
               />
+              <span className="font-title text-title-md text-dark-on-surface transition-colors duration-state-change group-hover:text-dark-primary">
+                {skill.title}
+              </span>
+            </span>
+            <span className="font-label text-label-sm text-dark-on-surface-variant">
               {skill.name}
             </span>
             <p className="font-body text-body-md text-dark-on-surface-variant">

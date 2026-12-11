@@ -11,7 +11,6 @@ const DEMO_TRACKS: PlayerTrack[] = chapters.map((chapter) => ({
   poster: film.poster,
   time: chapter.time,
   durationLabel: chapter.duration,
-  meta: "16:9 · 01:04",
   aspect: "16:9",
   backdrop: chapter.image,
   position: chapter.position,
@@ -22,7 +21,7 @@ export default function VideoShowcase() {
   return (
     <section
       id="showcase"
-      className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section border-b border-dark-outline-variant"
+      className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section border-b border-dark-outline-variant scroll-mt-16"
     >
       <div className="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
         <div className="flex flex-col gap-gutter-xs" data-reveal>
@@ -48,6 +47,7 @@ export default function VideoShowcase() {
           tracks={DEMO_TRACKS}
           project="OSSIVARA"
           autoPlay={false}
+          listenForPlay
           showThumbnails
           downloadName="the-little-star-16x9.mp4"
         />

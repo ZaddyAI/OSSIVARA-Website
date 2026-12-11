@@ -1,23 +1,25 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { SECTIONS, SITE_META, DEMO_FILM } from "@/lib/constants";
 import Logo from "@/components/Logo";
 import Icon from "@/components/Icon";
 
 const HEADER_LINKS = SECTIONS.filter((section) => section.id !== "hero");
 
-function playDemoFilm() {
-  const hero = document.getElementById("hero");
-  hero?.scrollIntoView({ behavior: "smooth", block: "start" });
-  window.setTimeout(() => {
-    window.dispatchEvent(new CustomEvent("playHeroFilm"));
-  }, 420);
-}
+/** Header/mobile nav items: Docs sits after Skills, before Patch Notes. */
+const NAV_ITEMS: { id: string; label: string }[] = [
+  ...HEADER_LINKS.slice(0, 4),
+  { id: "docs", label: "Docs" },
+  HEADER_LINKS[4],
+];
 
 export default function Nav({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
+  const pathname = usePathname();
+  const docsActive = pathname === "/docs";
 
   /* Scroll spy for the rail + header active states. */
   useEffect(() => {
@@ -84,6 +86,12 @@ export default function Nav({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-gutter-md focus:top-gutter-md focus:z-[80] focus:rounded-xs focus:bg-dark-primary focus:px-gutter-md focus:py-gutter-sm focus:font-headline focus:text-label-md focus:text-dark-on-primary"
+      >
+        Skip to content
+      </a>
       {/* Persistent Left Vertical Rail (desktop only) */}
       <aside className="hidden lg:flex w-16 shrink-0 min-h-screen bg-dark-surface-container-lowest border-r border-dark-outline-variant flex-col items-center justify-between py-gutter-lg sticky top-0 self-start z-30">
         <Logo variant="rail" />
@@ -97,7 +105,7 @@ export default function Nav({ children }: { children: React.ReactNode }) {
             return (
               <a
                 key={section.id}
-                href={`#${section.id}`}
+                href={`/#${section.id}`}
                 aria-label={section.label}
                 aria-current={active ? "true" : undefined}
                 onClick={() => goTo(section.id)}
@@ -133,21 +141,32 @@ export default function Nav({ children }: { children: React.ReactNode }) {
           <div className="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
             <div className="flex items-center gap-gutter-sm">
               <Logo variant="header" />
-              <span className="inline-flex items-center px-gutter-sm py-gutter-xs bg-dark-secondary-container text-dark-primary rounded-xs font-label text-label-md">
-                <span className="font-label text-label-md">{SITE_META.version}</span>
-              </span>
             </div>
 
             <nav
               aria-label="Primary navigation"
               className="hidden lg:flex items-center gap-gutter-lg"
             >
-              {HEADER_LINKS.map((link) => {
+              {NAV_ITEMS.map((link) => {
+                if (link.id === "docs") {
+                  return (
+                    <a
+                      key={link.id}
+                      href="/docs"
+                      aria-current={docsActive ? "page" : undefined}
+                      className={`nav-link font-headline text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:text-dark-primary ${
+                        docsActive ? "text-dark-on-surface" : "text-dark-on-surface-variant"
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                }
                 const active = activeSection === link.id;
                 return (
                   <a
                     key={link.id}
-                    href={`#${link.id}`}
+                    href={`/#${link.id}`}
                     aria-current={active ? "true" : undefined}
                     onClick={() => goTo(link.id)}
                     className={`nav-link font-headline text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:text-dark-primary ${
@@ -161,14 +180,13 @@ export default function Nav({ children }: { children: React.ReactNode }) {
             </nav>
 
             <div className="flex items-center gap-gutter-sm">
-              <button
-                type="button"
-                onClick={playDemoFilm}
+              <a
+                href="/docs"
                 className="glow-primary hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-primary text-dark-on-primary rounded-xs font-headline text-label-lg uppercase tracking-wider hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
               >
-                <Icon name="play_arrow" className="text-[16px]" />
-                <span>Watch Film</span>
-              </button>
+                <span>Get Started</span>
+                <Icon name="arrow_forward" className="text-[16px]" />
+              </a>
 
               {/* Mobile menu toggle */}
               <button
@@ -208,13 +226,14 @@ export default function Nav({ children }: { children: React.ReactNode }) {
               className="menu-in relative max-h-full overflow-y-auto overscroll-contain border-t border-dark-outline-variant bg-dark-surface-container-lowest/95 backdrop-blur-xl px-gutter-md pb-gutter-lg pt-gutter-sm shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]"
             >
               <div className="flex flex-col">
-                {HEADER_LINKS.map((link, index) => {
-                  const active = activeSection === link.id;
+                {NAV_ITEMS.map((link, index) => {
+                  const isDocs = link.id === "docs";
+                  const active = isDocs ? docsActive : activeSection === link.id;
                   return (
                     <a
                       key={link.id}
-                      href={`#${link.id}`}
-                      aria-current={active ? "true" : undefined}
+                      href={isDocs ? "/docs" : `/#${link.id}`}
+                      aria-current={isDocs ? (docsActive ? "page" : undefined) : active ? "true" : undefined}
                       onClick={() => goTo(link.id)}
                       className={`group flex items-center justify-between gap-gutter-md border-b border-dark-outline-variant/70 py-gutter-md transition-colors duration-state-change ${
                         active
@@ -243,17 +262,14 @@ export default function Nav({ children }: { children: React.ReactNode }) {
                 })}
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  playDemoFilm();
-                }}
+              <a
+                href="/docs"
+                onClick={() => setMobileMenuOpen(false)}
                 className="glow-primary mt-gutter-lg inline-flex w-full items-center justify-center gap-gutter-sm bg-dark-primary px-gutter-lg py-gutter-md rounded-xs font-headline text-label-lg uppercase tracking-wider text-dark-on-primary hover:bg-dark-primary-container"
               >
-                <Icon name="play_arrow" className="text-[18px]" />
-                <span>Watch Film</span>
-              </button>
+                <span>Get Started</span>
+                <Icon name="arrow_forward" className="text-[18px]" />
+              </a>
 
               <div className="mt-gutter-lg flex items-center justify-between gap-gutter-sm">
                 <span className="font-label text-label-sm text-dark-on-surface-variant">

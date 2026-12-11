@@ -34,6 +34,8 @@ export default function PatchNotes() {
   const [shareUrl, setShareUrl] = useState("");
   const [copied, setCopied] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const copyTimer = useRef<number | null>(null);
 
   const filtered = useMemo(
@@ -44,9 +46,22 @@ export default function PatchNotes() {
     [filter],
   );
 
+  const orderedPosts = Object.values(PATCH_POSTS);
+  const postIndex = activePost
+    ? orderedPosts.findIndex((post) => post.id === activePost.id)
+    : -1;
+
   const openPost = useCallback((id: string, updateHash = true) => {
     const post = PATCH_POSTS[id];
     if (!post) return;
+
+    const focused = document.activeElement;
+    if (
+      focused instanceof HTMLElement &&
+      !panelRef.current?.contains(focused)
+    ) {
+      returnFocusRef.current = focused;
+    }
 
     const url = `${window.location.origin}${window.location.pathname}#${id}`;
     setActivePost(post);
@@ -66,6 +81,11 @@ export default function PatchNotes() {
       "",
       `${window.location.pathname}${window.location.search}`,
     );
+    const target = returnFocusRef.current;
+    returnFocusRef.current = null;
+    if (target?.isConnected) {
+      window.setTimeout(() => target.focus({ preventScroll: true }), 0);
+    }
   }, []);
 
   /* Deep links: open the matching patch on first load and on hash changes. */
@@ -94,7 +114,26 @@ export default function PatchNotes() {
     closeButtonRef.current?.focus({ preventScroll: true });
 
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closePost();
+      if (event.key === "Escape") {
+        closePost();
+        return;
+      }
+      /* Focus trap: keep Tab cycling inside the drawer panel. */
+      if (event.key === "Tab" && panelRef.current) {
+        const focusables = panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKey);
 
@@ -139,7 +178,7 @@ export default function PatchNotes() {
 
   return (
     <>
-      <section id="patch-notes" className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
+      <section id="patch-notes" className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section scroll-mt-16">
         <div className="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg">
           <div className="flex flex-col gap-gutter-xs" data-reveal>
             <span className="font-label text-label-md text-dark-primary">
@@ -149,13 +188,6 @@ export default function PatchNotes() {
               {CHANGELOG_SECTION.headline}
             </h2>
           </div>
-          <span
-            className="font-label text-label-md text-dark-on-surface-variant tabular-nums"
-            data-reveal
-            style={delay(120)}
-          >
-            {CHANGELOG_SECTION.hint}
-          </span>
         </div>
 
         {/* Filter Tabs */}
@@ -252,29 +284,34 @@ export default function PatchNotes() {
           onClick={closePost}
         >
           <div
+            ref={panelRef}
             className="drawer-in flex h-[100dvh] w-full max-w-4xl flex-col border-l border-light-outline-variant bg-light-surface text-light-on-surface"
             onClick={(event) => event.stopPropagation()}
           >
-            {/* Drawer Top Bar */}
+            {/* Drawer Top Bar — actions grouped top-right */}
             <div className="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant px-gutter-lg py-gutter-md">
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={closePost}
-                className="inline-flex items-center gap-gutter-xs rounded-xs bg-dark-surface-container-lowest px-gutter-md py-gutter-xs font-headline text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change hover:bg-dark-primary hover:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
-              >
-                <Icon name="close" className="text-[16px]" />
-                <span>CLOSE</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={copyLink}
-                className="inline-flex items-center gap-gutter-xs rounded-xs border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md uppercase text-light-on-surface-variant transition-colors duration-state-change hover:border-light-primary hover:text-light-primary"
-              >
-                <span>{copied ? "COPIED" : "COPY LINK"}</span>
-                <Icon name={copied ? "check" : "link"} className="text-[16px]" />
-              </button>
+              <span className="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+                {activePost.tag}
+              </span>
+              <div className="flex items-center gap-gutter-sm">
+                <button
+                  type="button"
+                  onClick={copyLink}
+                  className="inline-flex items-center gap-gutter-xs rounded-xs border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md uppercase text-light-on-surface-variant transition-colors duration-state-change hover:border-light-primary hover:text-light-primary"
+                >
+                  <span>{copied ? "COPIED" : "COPY LINK"}</span>
+                  <Icon name={copied ? "check" : "link"} className="text-[16px]" />
+                </button>
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={closePost}
+                  className="inline-flex items-center gap-gutter-xs rounded-xs bg-dark-surface-container-lowest px-gutter-md py-gutter-xs font-headline text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change hover:bg-dark-primary hover:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+                >
+                  <Icon name="close" className="text-[16px]" />
+                  <span>CLOSE</span>
+                </button>
+              </div>
             </div>
 
             {/* Drawer Body — the only scroll container */}
@@ -302,9 +339,7 @@ export default function PatchNotes() {
                     title: item.label,
                     src: item.src,
                     poster: item.poster,
-                    meta: item.meta,
                     aspect: item.portrait ? "9:16" : "16:9",
-                    frameAspect: item.portrait ? "16:9" : undefined,
                     downloadName: item.label.toLowerCase().includes("animatic")
                       ? "the-little-star-animatic.mp4"
                       : "the-little-star-16x9.mp4",
@@ -322,38 +357,69 @@ export default function PatchNotes() {
                 })()}
 
                 <div className="flex flex-col gap-gutter-lg">
-
                   {activePost.sections.map((section, sectionIndex) => (
                     <div key={sectionIndex} className="flex flex-col gap-gutter-sm">
                       <h3 className="font-display text-headline-md uppercase text-light-on-surface">
                         {section.heading}
                       </h3>
-                      <ul className="flex list-disc flex-col gap-gutter-xs pl-gutter-lg font-body text-body-md text-light-on-surface-variant">
+                      <ul className="flex list-disc flex-col gap-gutter-xs pl-gutter-lg font-body text-body-lg leading-relaxed text-light-on-surface-variant">
                         {section.items.map((item, itemIndex) => (
                           <li key={itemIndex}>{item}</li>
                         ))}
                       </ul>
                     </div>
                   ))}
+                </div>
 
-                  <div className="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
-                    <span className="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
-                      OSSIVARA • PATCH NOTES
-                    </span>
-                    <span className="font-label text-label-sm tabular-nums text-light-primary">
-                      {activePost.date}
-                    </span>
-                  </div>
+                <nav
+                  aria-label="More patch notes"
+                  className="flex items-center justify-between gap-gutter-sm border-t border-light-outline-variant pt-gutter-md"
+                >
+                  <button
+                    type="button"
+                    disabled={postIndex <= 0}
+                    onClick={() => orderedPosts[postIndex - 1] && openPost(orderedPosts[postIndex - 1].id)}
+                    className="inline-flex items-center gap-gutter-xs rounded-xs border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md uppercase text-light-on-surface-variant transition-colors hover:border-light-primary hover:text-light-primary disabled:pointer-events-none disabled:opacity-40"
+                  >
+                    <Icon name="arrow_forward" className="rotate-180 text-[16px]" />
+                    <span>Previous</span>
+                  </button>
+                  <a
+                    href="#patch-notes"
+                    onClick={closePost}
+                    className="font-label text-label-md uppercase text-light-on-surface-variant transition-colors hover:text-light-primary"
+                  >
+                    All patch notes
+                  </a>
+                  <button
+                    type="button"
+                    disabled={postIndex >= orderedPosts.length - 1}
+                    onClick={() => orderedPosts[postIndex + 1] && openPost(orderedPosts[postIndex + 1].id)}
+                    className="inline-flex items-center gap-gutter-xs rounded-xs border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md uppercase text-light-on-surface-variant transition-colors hover:border-light-primary hover:text-light-primary disabled:pointer-events-none disabled:opacity-40"
+                  >
+                    <span>Next</span>
+                    <Icon name="arrow_forward" className="text-[16px]" />
+                  </button>
+                </nav>
+
+                <div className="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+                  <span className="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+                    OSSIVARA • PATCH NOTES
+                  </span>
+                  <span className="font-label text-label-sm tabular-nums text-light-primary">
+                    {activePost.date}
+                  </span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      )}
+      )
+}
 
-      <span role="status" aria-live="polite" className="sr-only">
-        {copied ? "Link copied to clipboard" : ""}
-      </span>
+<span role="status" aria-live="polite" className="sr-only">
+  {copied ? "Link copied to clipboard" : ""}
+</span>
     </>
   );
 }

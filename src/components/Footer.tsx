@@ -11,7 +11,7 @@ export default function Footer() {
           <span className="font-body text-body-md text-dark-on-surface-variant">
             {FOOTER.brandDesc}
           </span>
-          <span className="font-label text-label-sm text-dark-on-surface-variant/70 tabular-nums">
+          <span className="font-label text-label-sm text-dark-on-surface-variant tabular-nums">
             {SITE_META.copyright}
           </span>
         </div>
@@ -21,6 +21,9 @@ export default function Footer() {
             <a
               key={link.label}
               href={link.href}
+              {...(link.href.startsWith("http")
+                ? { target: "_blank", rel: "noreferrer" }
+                : {})}
               className="group relative font-label text-label-md text-dark-on-surface-variant transition-colors duration-state-change hover:text-dark-primary"
             >
               {link.label}

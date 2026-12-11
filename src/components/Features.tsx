@@ -8,7 +8,7 @@ export default function Features() {
   return (
     <section
       id="features"
-      className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section border-b border-dark-outline-variant"
+      className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section border-b border-dark-outline-variant scroll-mt-16"
     >
       <div className="flex flex-col gap-gutter-xs mb-gutter-xl" data-reveal>
         <span className="font-label text-label-md text-dark-primary">

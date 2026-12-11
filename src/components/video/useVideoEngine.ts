@@ -10,7 +10,6 @@ export interface PlayerTrack {
   /** Start offset inside the source file (used for chapters of one film). */
   time?: number;
   durationLabel?: string;
-  meta?: string;
   aspect?: "16:9" | "9:16";
   /** Inline frame shape when it must differ from the source aspect (e.g. animatic kept in a 16:9 frame). */
   frameAspect?: "16:9" | "9:16";
@@ -45,7 +44,13 @@ export function useVideoEngine(tracks: PlayerTrack[], options: EngineOptions = {
   const [time, setTime] = useState(initialTime ?? 0);
   const [duration, setDuration] = useState(0);
 
-  const shouldPlay = useRef(initialPlaying);
+  const shouldPlay = useRef(
+    initialPlaying &&
+      !(
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ),
+  );
   const lastSrc = useRef(tracks[initialActive]?.src);
   const pendingStart = useRef<number | null>(initialTime ?? null);
   const firstRun = useRef(true);
