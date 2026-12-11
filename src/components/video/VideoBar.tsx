@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import Icon from "@/components/Icon";
 
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -52,8 +53,8 @@ export default function VideoBar({
   const progress = duration > 0 ? Math.min(1, time / duration) : 0;
 
   return (
-    <div className="video-controller relative z-10 flex w-full flex-col gap-gutter-sm rounded-[28px] border border-dark-outline-variant bg-[#111114] px-gutter-lg pb-gutter-md pt-gutter-sm">
-      <div className="flex flex-wrap items-center gap-gutter-md">
+    <div className="video-controller relative z-10 flex w-full flex-col gap-gutter-sm rounded-[28px] border border-dark-outline-variant bg-[#111114] px-gutter-md pb-gutter-md pt-gutter-sm sm:px-gutter-lg">
+      <div className="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
         {/* Playback + track switching */}
         <div className="order-1 flex items-center gap-gutter-xs">
           <button
@@ -62,9 +63,7 @@ export default function VideoBar({
             aria-label="Previous video"
             className="inline-flex h-9 w-9 items-center justify-center rounded-full text-dark-on-surface-variant transition-colors duration-200 hover:text-dark-primary"
           >
-            <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-              skip_previous
-            </span>
+            <Icon name="skip_previous" className="text-[22px]" />
           </button>
 
           <button
@@ -73,13 +72,7 @@ export default function VideoBar({
             aria-label={playing ? "Pause video" : "Play video"}
             className="glow-primary inline-flex h-11 w-11 items-center justify-center rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-200 hover:bg-dark-primary-container"
           >
-            <span
-              className="material-symbols-outlined text-[22px]"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-              aria-hidden="true"
-            >
-              {playing ? "pause" : "play_arrow"}
-            </span>
+            <Icon name={playing ? "pause" : "play_arrow"} className="text-[22px]" />
           </button>
 
           <button
@@ -88,9 +81,7 @@ export default function VideoBar({
             aria-label="Next video"
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-dark-outline-variant text-dark-on-surface transition-all duration-200 hover:border-dark-primary hover:text-dark-primary hover:shadow-[0_0_22px_-6px_rgba(76,214,251,0.6)]"
           >
-            <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-              skip_next
-            </span>
+            <Icon name="skip_next" className="text-[22px]" />
           </button>
 
           <button
@@ -100,18 +91,16 @@ export default function VideoBar({
             title={muted ? "Sound off" : "Sound on"}
             className="ml-gutter-xs inline-flex h-9 w-9 items-center justify-center rounded-full text-dark-on-surface-variant transition-colors duration-200 hover:bg-dark-surface-container hover:text-dark-primary"
           >
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              {muted ? "volume_off" : "volume_up"}
-            </span>
+            <Icon name={muted ? "volume_off" : "volume_up"} className="text-[20px]" />
           </button>
         </div>
 
         {/* Project + current title */}
-        <div className="order-3 flex w-full min-w-0 flex-wrap items-baseline gap-gutter-sm sm:order-2 sm:w-auto sm:flex-1">
-          <span className="font-label text-[10px] uppercase tracking-[0.28em] text-dark-on-surface-variant">
+        <div className="order-3 hidden w-full min-w-0 items-baseline gap-gutter-sm overflow-hidden whitespace-nowrap sm:order-2 sm:flex sm:w-auto sm:flex-1">
+          <span className="hidden shrink-0 font-label text-[10px] uppercase tracking-[0.28em] text-dark-on-surface-variant xl:inline">
             {project}
           </span>
-          <span className="font-label text-[10px] text-dark-on-surface-variant/50" aria-hidden="true">
+          <span className="hidden font-label text-[10px] text-dark-on-surface-variant/50 xl:inline" aria-hidden="true">
             /
           </span>
           <span
@@ -123,7 +112,7 @@ export default function VideoBar({
         </div>
 
         <div className="order-2 ml-auto flex items-center gap-gutter-md sm:order-3 sm:ml-0">
-          <span className="font-label text-label-sm tabular-nums text-dark-on-surface-variant">
+          <span className="hidden font-label text-label-sm tabular-nums text-dark-on-surface-variant min-[420px]:inline">
             <span className="text-dark-primary">{index + 1}</span> / {total}
           </span>
 
@@ -134,9 +123,7 @@ export default function VideoBar({
               className="inline-flex items-center gap-gutter-xs rounded-full border border-dark-outline-variant px-gutter-md py-2 font-label text-[10px] uppercase tracking-[0.2em] text-dark-on-surface transition-all duration-200 hover:border-dark-primary hover:text-dark-primary"
             >
               <span>{action.label}</span>
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                {action.icon}
-              </span>
+              <Icon name={action.icon} className="text-[16px]" />
             </a>
           ) : (
             <button
@@ -145,9 +132,7 @@ export default function VideoBar({
               className="inline-flex items-center gap-gutter-xs rounded-full border border-dark-outline-variant px-gutter-md py-2 font-label text-[10px] uppercase tracking-[0.2em] text-dark-on-surface transition-all duration-200 hover:border-dark-primary hover:text-dark-primary"
             >
               <span>{action.label}</span>
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                {action.icon}
-              </span>
+              <Icon name={action.icon} className="text-[16px]" />
             </button>
           )}
         </div>
@@ -155,7 +140,7 @@ export default function VideoBar({
 
       {/* Scrubber + time */}
       <div className="flex items-center gap-gutter-sm">
-        <span className="w-9 text-right font-label text-[10px] tabular-nums text-dark-on-surface-variant">
+        <span className="hidden w-9 text-right font-label text-[10px] tabular-nums text-dark-on-surface-variant min-[420px]:block">
           {formatTime(time)}
         </span>
         <input
@@ -169,7 +154,7 @@ export default function VideoBar({
           className="video-scrub min-w-0 flex-1"
           style={{ "--seek": `${progress * 100}%` } as CSSProperties}
         />
-        <span className="w-9 font-label text-[10px] tabular-nums text-dark-on-surface-variant">
+        <span className="hidden w-9 font-label text-[10px] tabular-nums text-dark-on-surface-variant min-[420px]:block">
           {formatTime(duration)}
         </span>
       </div>

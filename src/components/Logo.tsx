@@ -2,7 +2,7 @@ export default function Logo({ variant }: { variant: "rail" | "header" }) {
   if (variant === "rail") {
     return (
       <a
-        href="#hero"
+        href="/"
         className="flex flex-col items-center gap-gutter-xs group"
         aria-label="OSSIVARA Home"
       >

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ENGINE_SECTION } from "@/lib/constants";
+import Icon from "@/components/Icon";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
@@ -7,7 +8,7 @@ export default function Engine() {
   return (
     <section
       id="engine"
-      className="max-w-7xl mx-auto px-gutter-xl py-section border-b border-dark-outline-variant"
+      className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section border-b border-dark-outline-variant"
     >
       <div className="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
         <div className="flex flex-col gap-gutter-xs" data-reveal>
@@ -27,8 +28,8 @@ export default function Engine() {
         </p>
       </div>
 
-      <div className="grid grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
-        <div className="col-span-12 lg:col-span-5" data-reveal="left">
+      <div className="grid grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-start mb-gutter-xl">
+        <div className="col-span-12 min-w-0 lg:col-span-5" data-reveal="left">
           <div className="group h-full bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-200 hover:border-dark-primary/60">
             <span className="font-label text-label-md text-dark-primary">
               ENGINE GUARANTEES
@@ -39,13 +40,11 @@ export default function Engine() {
                   key={index}
                   className="flex items-center gap-gutter-sm font-body text-body-md text-dark-on-surface"
                 >
-                  <span
-                    className="material-symbols-outlined text-dark-primary transition-transform duration-200 group-hover:scale-110"
-                    aria-hidden="true"
-                  >
-                    check_circle
-                  </span>
-                  <span>{guarantee}</span>
+                  <Icon
+                    name="check_circle"
+                    className="text-[24px] text-dark-primary transition-transform duration-200 group-hover:scale-110"
+                  />
+                  <span className="min-w-0">{guarantee}</span>
                 </li>
               ))}
             </ul>
@@ -53,7 +52,7 @@ export default function Engine() {
         </div>
 
         <div
-          className="col-span-12 lg:col-span-7 overflow-hidden rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest transition-colors duration-200 hover:border-dark-primary/60"
+          className="col-span-12 min-w-0 lg:col-span-7 overflow-hidden rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest transition-colors duration-200 hover:border-dark-primary/60"
           data-reveal="right"
           style={delay(140)}
         >
@@ -65,14 +64,14 @@ export default function Engine() {
               {ENGINE_SECTION.terminalType}
             </span>
           </div>
-          <div className="p-gutter-lg flex flex-col gap-gutter-xs font-label text-label-md">
+          <div className="overflow-x-auto p-gutter-lg flex flex-col gap-gutter-xs font-label text-label-md">
             {ENGINE_SECTION.terminalLines.map((line, index) => (
               <div
                 key={index}
                 className={
                   line.kind === "ok"
-                    ? "text-dark-primary"
-                    : `${index > 0 ? "pt-gutter-xs" : ""} text-dark-on-surface`
+                    ? "whitespace-nowrap text-dark-primary"
+                    : `${index > 0 ? "pt-gutter-xs" : ""} whitespace-nowrap text-dark-on-surface`
                 }
               >
                 {line.text}
@@ -82,7 +81,7 @@ export default function Engine() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-gutter-md items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
         {ENGINE_SECTION.steps.map((step, index) => (
           <article
             key={step.n}

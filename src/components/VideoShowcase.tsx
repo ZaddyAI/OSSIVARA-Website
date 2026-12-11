@@ -22,7 +22,7 @@ export default function VideoShowcase() {
   return (
     <section
       id="showcase"
-      className="max-w-7xl mx-auto px-gutter-xl py-section border-b border-dark-outline-variant"
+      className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section border-b border-dark-outline-variant"
     >
       <div className="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
         <div className="flex flex-col gap-gutter-xs" data-reveal>

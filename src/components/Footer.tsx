@@ -3,7 +3,7 @@ import { FOOTER, SITE_META } from "@/lib/constants";
 export default function Footer() {
   return (
     <footer className="bg-dark-surface-container-lowest border-t border-dark-outline-variant">
-      <div className="max-w-7xl mx-auto px-gutter-xl py-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
+      <div className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-gutter-xl flex flex-wrap items-center justify-between gap-gutter-lg">
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-headline text-title-md text-dark-on-surface tracking-widest uppercase">
             {FOOTER.brandName}

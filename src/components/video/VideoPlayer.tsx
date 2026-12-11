@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import VideoBar from "./VideoBar";
+import Icon from "@/components/Icon";
 import { useVideoEngine, type PlayerTrack } from "./useVideoEngine";
 
 interface Snapshot {
@@ -99,13 +100,7 @@ export default function VideoPlayer({
           className="absolute inset-0 flex items-center justify-center"
         >
           <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-dark-primary hover:text-dark-on-primary">
-            <span
-              className="material-symbols-outlined text-[32px]"
-              style={{ fontVariationSettings: "'FILL' 1" }}
-              aria-hidden="true"
-            >
-              play_arrow
-            </span>
+            <Icon name="play_arrow" className="text-[32px]" />
           </span>
         </button>
       )}
@@ -350,9 +345,7 @@ function CinemaOverlay({
         aria-label="Close preview"
         className="fixed right-gutter-md top-gutter-md z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface transition-colors hover:border-dark-primary hover:text-dark-primary"
       >
-        <span className="material-symbols-outlined" aria-hidden="true">
-          close
-        </span>
+        <Icon name="close" className="text-[20px]" />
       </button>
 
       <div className="flex w-full flex-1 flex-col items-center justify-center gap-gutter-md px-gutter-md pb-gutter-md pt-gutter-md sm:px-gutter-xl sm:pt-gutter-xl">
@@ -391,13 +384,7 @@ function CinemaOverlay({
             className="absolute inset-0 flex items-center justify-center"
           >
             <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-dark-primary hover:text-dark-on-primary">
-              <span
-                className="material-symbols-outlined text-[32px]"
-                style={{ fontVariationSettings: "'FILL' 1" }}
-                aria-hidden="true"
-              >
-                play_arrow
-              </span>
+              <Icon name="play_arrow" className="text-[32px]" />
             </span>
           </button>
         )}

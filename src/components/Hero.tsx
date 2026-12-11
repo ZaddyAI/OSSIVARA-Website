@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { HERO } from "@/lib/constants";
 import VideoPlayer from "@/components/video/VideoPlayer";
+import Icon from "@/components/Icon";
 import type { PlayerTrack } from "@/components/video/useVideoEngine";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
@@ -37,7 +38,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative max-w-7xl mx-auto px-gutter-xl py-section grid grid-cols-12 gap-gutter-xl items-center">
+      <div className="relative max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section grid grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center">
         {/* Left Editorial Block */}
         <div className="col-span-12 lg:col-span-5 flex flex-col gap-gutter-lg z-10">
           <div className="flex flex-col gap-gutter-md">
@@ -73,9 +74,7 @@ export default function Hero() {
               onClick={playFilm}
               className="glow-primary inline-flex items-center gap-gutter-sm min-h-10 px-gutter-lg py-gutter-sm bg-dark-inverse-surface text-dark-inverse-on-surface rounded-xs font-headline text-label-lg uppercase tracking-wider transition-colors duration-state-change hover:bg-dark-primary hover:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
             >
-              <span className="material-symbols-outlined" aria-hidden="true">
-                play_arrow
-              </span>
+              <Icon name="play_arrow" className="text-[20px]" />
               <span>{HERO.ctaPrimary}</span>
             </button>
 

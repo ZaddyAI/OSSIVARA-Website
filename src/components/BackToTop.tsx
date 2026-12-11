@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "@/components/Icon";
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -64,9 +65,10 @@ export default function BackToTop() {
           className="transition-[stroke-dashoffset] duration-150 ease-out"
         />
       </svg>
-      <span className="material-symbols-outlined text-[20px] transition-transform duration-300 group-hover:-translate-y-0.5">
-        arrow_upward
-      </span>
+      <Icon
+        name="arrow_upward"
+        className="text-[20px] transition-transform duration-300 group-hover:-translate-y-0.5"
+      />
     </button>
   );
 }

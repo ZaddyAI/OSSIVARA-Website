@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { SECTIONS, SITE_META, DEMO_FILM } from "@/lib/constants";
 import Logo from "@/components/Logo";
+import Icon from "@/components/Icon";
 
 const HEADER_LINKS = SECTIONS.filter((section) => section.id !== "hero");
 
@@ -165,9 +166,7 @@ export default function Nav({ children }: { children: React.ReactNode }) {
                 onClick={playDemoFilm}
                 className="glow-primary hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-primary text-dark-on-primary rounded-xs font-headline text-label-lg uppercase tracking-wider hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
               >
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                  play_arrow
-                </span>
+                <Icon name="play_arrow" className="text-[16px]" />
                 <span>Watch Film</span>
               </button>
 
@@ -180,14 +179,12 @@ export default function Nav({ children }: { children: React.ReactNode }) {
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav"
               >
-                <span
-                  className={`material-symbols-outlined transition-transform duration-300 ${
+                <Icon
+                  name={mobileMenuOpen ? "close" : "menu"}
+                  className={`text-[24px] transition-transform duration-300 ${
                     mobileMenuOpen ? "rotate-90" : "rotate-0"
                   }`}
-                  aria-hidden="true"
-                >
-                  {mobileMenuOpen ? "close" : "menu"}
-                </span>
+                />
               </button>
             </div>
           </div>
@@ -233,16 +230,14 @@ export default function Nav({ children }: { children: React.ReactNode }) {
                           {link.label}
                         </span>
                       </span>
-                      <span
-                        className={`material-symbols-outlined text-[18px] transition-transform duration-300 ${
+                      <Icon
+                        name={active ? "radio_button_checked" : "arrow_outward"}
+                        className={`text-[18px] transition-transform duration-300 ${
                           active
                             ? "translate-x-0 text-dark-primary"
                             : "-translate-x-1 text-dark-on-surface-variant/60 group-hover:translate-x-0 group-hover:text-dark-primary"
                         }`}
-                        aria-hidden="true"
-                      >
-                        {active ? "radio_button_checked" : "arrow_outward"}
-                      </span>
+                      />
                     </a>
                   );
                 })}
@@ -256,9 +251,7 @@ export default function Nav({ children }: { children: React.ReactNode }) {
                 }}
                 className="glow-primary mt-gutter-lg inline-flex w-full items-center justify-center gap-gutter-sm bg-dark-primary px-gutter-lg py-gutter-md rounded-xs font-headline text-label-lg uppercase tracking-wider text-dark-on-primary hover:bg-dark-primary-container"
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  play_arrow
-                </span>
+                <Icon name="play_arrow" className="text-[18px]" />
                 <span>Watch Film</span>
               </button>
 

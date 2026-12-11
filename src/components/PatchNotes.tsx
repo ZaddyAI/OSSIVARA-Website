@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { PATCH_POSTS, PATCH_FILTERS, type PatchPost } from "@/lib/changelogs";
 import { CHANGELOG_SECTION } from "@/lib/constants";
 import VideoPlayer from "@/components/video/VideoPlayer";
+import Icon from "@/components/Icon";
 import type { PlayerTrack } from "@/components/video/useVideoEngine";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
@@ -138,7 +139,7 @@ export default function PatchNotes() {
 
   return (
     <>
-      <section id="patch-notes" className="max-w-7xl mx-auto px-gutter-xl py-section">
+      <section id="patch-notes" className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section">
         <div className="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg">
           <div className="flex flex-col gap-gutter-xs" data-reveal>
             <span className="font-label text-label-md text-dark-primary">
@@ -234,19 +235,14 @@ export default function PatchNotes() {
               </div>
               <footer className="pt-gutter-sm border-t border-dark-outline-variant flex items-center justify-between">
                 <span className="font-label text-label-md text-dark-primary">READ MORE</span>
-                <span
-                  className="material-symbols-outlined arrow-slide text-dark-primary"
-                  aria-hidden="true"
-                >
-                  arrow_forward
-                </span>
+                <Icon name="arrow_forward" className="arrow-slide text-[20px] text-dark-primary" />
               </footer>
             </article>
           ))}
         </div>
       </section>
 
-      {/* nopixel-style right slide-over patch drawer */}
+      {/* right slide-over patch drawer */}
       {activePost && (
         <div
           className="fade-in fixed inset-0 z-50 flex justify-end bg-dark-surface-container-lowest/75 backdrop-blur-sm"
@@ -267,9 +263,7 @@ export default function PatchNotes() {
                 onClick={closePost}
                 className="inline-flex items-center gap-gutter-xs rounded-xs bg-dark-surface-container-lowest px-gutter-md py-gutter-xs font-headline text-label-md uppercase tracking-wider text-dark-on-surface transition-colors duration-state-change hover:bg-dark-primary hover:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
               >
-                <span className="material-symbols-outlined" aria-hidden="true">
-                  close
-                </span>
+                <Icon name="close" className="text-[16px]" />
                 <span>CLOSE</span>
               </button>
 
@@ -279,9 +273,7 @@ export default function PatchNotes() {
                 className="inline-flex items-center gap-gutter-xs rounded-xs border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md uppercase text-light-on-surface-variant transition-colors duration-state-change hover:border-light-primary hover:text-light-primary"
               >
                 <span>{copied ? "COPIED" : "COPY LINK"}</span>
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                  {copied ? "check" : "link"}
-                </span>
+                <Icon name={copied ? "check" : "link"} className="text-[16px]" />
               </button>
             </div>
 
@@ -305,53 +297,53 @@ export default function PatchNotes() {
                 </p>
 
                 {activePost.media && activePost.media.length > 0 && (() => {
-                        const tracks: PlayerTrack[] = activePost.media.map((item, index) => ({
-                          id: `${activePost.id}-${index}`,
-                          title: item.label,
-                          src: item.src,
-                          poster: item.poster,
-                          meta: item.meta,
-                          aspect: item.portrait ? "9:16" : "16:9",
-                          frameAspect: item.portrait ? "16:9" : undefined,
-                          downloadName: item.label.toLowerCase().includes("animatic")
-                            ? "the-little-star-animatic.mp4"
-                            : "the-little-star-16x9.mp4",
-                        }));
+                  const tracks: PlayerTrack[] = activePost.media.map((item, index) => ({
+                    id: `${activePost.id}-${index}`,
+                    title: item.label,
+                    src: item.src,
+                    poster: item.poster,
+                    meta: item.meta,
+                    aspect: item.portrait ? "9:16" : "16:9",
+                    frameAspect: item.portrait ? "16:9" : undefined,
+                    downloadName: item.label.toLowerCase().includes("animatic")
+                      ? "the-little-star-animatic.mp4"
+                      : "the-little-star-16x9.mp4",
+                  }));
 
-                        return (
-                          <VideoPlayer
-                            tracks={tracks}
-                            project="THE LITTLE STAR"
-                            gallery
-                            autoPlay={false}
-                            downloadName="the-little-star-16x9.mp4"
-                          />
-                        );
-                      })()}
+                  return (
+                    <VideoPlayer
+                      tracks={tracks}
+                      project="THE LITTLE STAR"
+                      gallery
+                      autoPlay={false}
+                      downloadName="the-little-star-16x9.mp4"
+                    />
+                  );
+                })()}
 
                 <div className="flex flex-col gap-gutter-lg">
 
-                    {activePost.sections.map((section, sectionIndex) => (
-                      <div key={sectionIndex} className="flex flex-col gap-gutter-sm">
-                        <h3 className="font-display text-headline-md uppercase text-light-on-surface">
-                          {section.heading}
-                        </h3>
-                        <ul className="flex list-disc flex-col gap-gutter-xs pl-gutter-lg font-body text-body-md text-light-on-surface-variant">
-                          {section.items.map((item, itemIndex) => (
-                            <li key={itemIndex}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-
-                    <div className="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
-                      <span className="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
-                        OSSIVARA • PATCH NOTES
-                      </span>
-                      <span className="font-label text-label-sm tabular-nums text-light-primary">
-                        {activePost.date}
-                      </span>
+                  {activePost.sections.map((section, sectionIndex) => (
+                    <div key={sectionIndex} className="flex flex-col gap-gutter-sm">
+                      <h3 className="font-display text-headline-md uppercase text-light-on-surface">
+                        {section.heading}
+                      </h3>
+                      <ul className="flex list-disc flex-col gap-gutter-xs pl-gutter-lg font-body text-body-md text-light-on-surface-variant">
+                        {section.items.map((item, itemIndex) => (
+                          <li key={itemIndex}>{item}</li>
+                        ))}
+                      </ul>
                     </div>
+                  ))}
+
+                  <div className="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-md">
+                    <span className="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+                      OSSIVARA • PATCH NOTES
+                    </span>
+                    <span className="font-label text-label-sm tabular-nums text-light-primary">
+                      {activePost.date}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

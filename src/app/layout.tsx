@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Space_Mono, Ubuntu } from "next/font/google";
 import "./globals.css";
 
@@ -23,10 +23,70 @@ const ubuntu = Ubuntu({
   weight: ["400", "500", "700"],
 });
 
+const SITE_URL = "https://ossivara.gambhirpoudel.com.np";
+const SITE_TITLE = "OSSIVARA — An Intelligent Universe of Visual Storytelling";
+const SITE_DESCRIPTION =
+  "A structured workspace for producing AI Shorts, AI Dramas and experimental AI video — script to finished cut, with modular skills you can train over time. Watch the first demo film and read the engine changelog.";
+
+export const viewport: Viewport = {
+  themeColor: "#0e1416",
+};
+
 export const metadata: Metadata = {
-  title: "OSSIVARA — An Intelligent Universe of Visual Storytelling",
-  description:
-    "A structured workspace for producing AI Shorts, AI Dramas and experimental AI video — script to finished cut, with modular skills you can train over time.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | OSSIVARA",
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "OSSIVARA",
+    "AI video",
+    "AI Shorts",
+    "AI Drama",
+    "visual storytelling",
+    "Remotion",
+    "video production pipeline",
+    "The Little Star That Couldn't Shine",
+  ],
+  authors: [{ name: "OSSIVARA" }],
+  creator: "OSSIVARA",
+  publisher: "OSSIVARA",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: "OSSIVARA",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "The Little Star That Couldn't Shine — the first OSSIVARA demo film",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/og-image.jpg"],
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
@@ -39,12 +99,6 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${spaceMono.variable} ${ubuntu.variable} dark scroll-smooth`}
     >
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
-          rel="stylesheet"
-        />
-      </head>
       <body className={`${ubuntu.className} bg-dark-surface text-dark-on-surface antialiased overflow-x-hidden`}>
         {children}
       </body>

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { SKILLS_PIPELINES_SECTION } from "@/lib/constants";
 
 const TAG_STYLES: Record<string, string> = {
-  primary: "bg-dark-primary-container text-dark-primary",
+  primary: "bg-dark-primary font-bold text-dark-on-primary",
   neutral: "bg-dark-surface-container-high text-dark-on-surface",
 };
 
@@ -12,7 +12,7 @@ export default function SkillsAndPipelines() {
   return (
     <section
       id="skills-pipelines"
-      className="max-w-7xl mx-auto px-gutter-xl py-section border-b border-dark-outline-variant"
+      className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl py-section border-b border-dark-outline-variant"
     >
       <div className="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
         <div className="flex flex-col gap-gutter-xs" data-reveal>
