@@ -149,7 +149,7 @@ export function MediaViewer({
       .then((text) => {
         if (!cancelled && text) setSrtCues(parseSrt(text));
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       cancelled = true;
     };
@@ -186,7 +186,7 @@ export function MediaViewer({
     const el = mediaRef.current;
     if (!el) return;
     if (el.paused) {
-      el.play().catch(() => {});
+      el.play().catch(() => { });
       setIsPlaying(true);
     } else {
       el.pause();
@@ -216,9 +216,9 @@ export function MediaViewer({
     const target = mediaRef.current || frameRef.current;
     if (!target) return;
     if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
     } else if (target.requestFullscreen) {
-      target.requestFullscreen().catch(() => {});
+      target.requestFullscreen().catch(() => { });
     }
   };
 
@@ -253,9 +253,8 @@ export function MediaViewer({
           }
           touchStartX.current = null;
         }}
-        className={`relative w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between ${
-          isExpandedMode ? "flex-1 min-h-0" : "h-[460px]"
-        }`}
+        className={`relative w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between ${isExpandedMode ? "flex-1 min-h-0" : "h-[240px] sm:h-[360px] md:h-[460px]"
+          }`}
       >
         {/* Top-right close button (expanded mode) */}
         {isExpandedMode && (
@@ -270,7 +269,7 @@ export function MediaViewer({
         )}
 
         {/* Media Renderer */}
-        <div className="relative flex-1 min-h-0 flex items-center justify-center p-gutter-md">
+        <div className="relative flex-1 min-h-0 flex items-center justify-center p-gutter-xs sm:p-gutter-md">
           {mediaType === "image" && (
             <img
               src={activeItem.src}
@@ -298,7 +297,7 @@ export function MediaViewer({
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause video" : "Play video"}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-dark-surface-container-lowest/85 text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-dark-surface-container-lowest/85 text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change"
               >
                 <Icon name={isPlaying ? "pause" : "play_arrow"} size="large" fill />
               </button>
@@ -349,14 +348,14 @@ export function MediaViewer({
       </div>
 
       {/* 2. Bottom Control Bar (Bottom radius rectangle bar) */}
-      <div className="bg-dark-surface-container border border-dark-outline-variant rounded-full px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+      <div className="bg-dark-surface-container border border-dark-outline-variant rounded-full px-gutter-sm sm:px-gutter-md py-gutter-xs sm:py-gutter-sm flex items-center gap-gutter-xs sm:gap-gutter-sm">
         {/* A. Previous Button */}
         <button
           type="button"
           onClick={handlePrev}
           disabled={isFirst}
           aria-label="Previous media"
-          className="w-10 h-10 rounded-full border border-dark-outline-variant flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-high hover:border-dark-primary disabled:opacity-40 disabled:pointer-events-none transition-colors duration-state-change shrink-0"
+          className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-dark-outline-variant flex items-center justify-center text-dark-on-surface hover:bg-dark-surface-container-high hover:border-dark-primary disabled:opacity-40 disabled:pointer-events-none transition-colors duration-state-change shrink-0"
         >
           <Icon name="chevron_left" size="base" />
         </button>
@@ -367,13 +366,13 @@ export function MediaViewer({
           onClick={handleNext}
           disabled={isLast}
           aria-label="Next media"
-          className="w-10 h-10 rounded-full border border-dark-outline-variant bg-dark-surface-container-high flex items-center justify-center text-dark-on-surface hover:border-dark-primary hover:text-dark-primary disabled:opacity-40 disabled:pointer-events-none transition-colors duration-state-change shrink-0"
+          className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-dark-outline-variant bg-dark-surface-container-high flex items-center justify-center text-dark-on-surface hover:border-dark-primary hover:text-dark-primary disabled:opacity-40 disabled:pointer-events-none transition-colors duration-state-change shrink-0"
         >
           <Icon name="chevron_right" size="base" />
         </button>
 
         {/* C. Media Information + Integrated Playback Controls (for video/audio) */}
-        <div className="min-w-0 flex-1 flex items-center gap-gutter-sm px-gutter-sm">
+        <div className="min-w-0 flex-1 flex items-center gap-gutter-xs sm:gap-gutter-sm px-gutter-xs sm:px-gutter-sm">
           {(mediaType === "video" || mediaType === "audio") ? (
             <div className="flex items-center gap-gutter-sm w-full min-w-0" onClick={(e) => e.stopPropagation()}>
               <button
@@ -392,7 +391,7 @@ export function MediaViewer({
                 value={currentTime}
                 onChange={handleSeek}
                 aria-label="Playback progress"
-                className="flex-1 min-w-[60px] h-1.5 accent-dark-primary bg-dark-surface-container-high rounded-full cursor-pointer"
+                className="flex-1 min-w-[40px] sm:min-w-[60px] h-1.5 accent-dark-primary bg-dark-surface-container-high rounded-full cursor-pointer"
               />
               <span className="font-label text-label-sm text-dark-on-surface-variant tabular-nums shrink-0 hidden sm:inline">
                 {formatTime(currentTime)} / {formatTime(duration)}
@@ -411,9 +410,8 @@ export function MediaViewer({
                   onClick={() => setShowCaptions((prev) => !prev)}
                   aria-label={showCaptions ? "Turn captions off" : "Turn captions on"}
                   aria-pressed={showCaptions}
-                  className={`transition-colors duration-state-change shrink-0 ${
-                    showCaptions ? "text-dark-primary" : "text-dark-on-surface-variant hover:text-dark-on-surface"
-                  }`}
+                  className={`transition-colors duration-state-change shrink-0 ${showCaptions ? "text-dark-primary" : "text-dark-on-surface-variant hover:text-dark-on-surface"
+                    }`}
                 >
                   <Icon name="closed_caption" size="small" fill={showCaptions} />
                 </button>
@@ -433,7 +431,7 @@ export function MediaViewer({
         </div>
 
         {/* D. Media Counter */}
-        <span className="font-label text-label-md text-dark-on-surface-variant tabular-nums shrink-0 px-gutter-sm">
+        <span className="font-label text-label-sm sm:text-label-md text-dark-on-surface-variant tabular-nums shrink-0 px-gutter-xs sm:px-gutter-sm hidden xs:inline sm:inline">
           {safeIndex + 1} / {items.length}
         </span>
 
@@ -446,18 +444,20 @@ export function MediaViewer({
               setDownloadToast(`Downloading ${activeItem.title}...`);
               setTimeout(() => setDownloadToast(null), 2500);
             }}
-            className="h-10 px-gutter-md rounded-full bg-light-surface text-light-on-surface inline-flex items-center gap-gutter-xs font-label text-label-md uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change shrink-0"
+            aria-label={`Download ${activeItem.title}`}
+            className="h-8 sm:h-10 px-gutter-sm sm:px-gutter-md rounded-full bg-light-surface text-light-on-surface inline-flex items-center gap-gutter-xs font-label text-label-md uppercase hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change shrink-0"
           >
-            <span>DOWNLOAD</span>
+            <span className="hidden sm:inline">DOWNLOAD</span>
             <Icon name="download" size="base" />
           </a>
         ) : (
           <button
             type="button"
             onClick={() => setExpanded(true)}
-            className="h-10 px-gutter-md rounded-full border border-dark-outline-variant inline-flex items-center gap-gutter-xs font-label text-label-md text-dark-on-surface uppercase hover:bg-dark-surface-container-high hover:border-dark-primary transition-colors duration-state-change shrink-0"
+            aria-label="Expand viewer"
+            className="h-8 sm:h-10 px-gutter-sm sm:px-gutter-md rounded-full border border-dark-outline-variant inline-flex items-center gap-gutter-xs font-label text-label-md text-dark-on-surface uppercase hover:bg-dark-surface-container-high hover:border-dark-primary transition-colors duration-state-change shrink-0"
           >
-            <span>VIEW</span>
+            <span className="hidden sm:inline">VIEW</span>
             <Icon name="open_in_full" size="base" />
           </button>
         )}
