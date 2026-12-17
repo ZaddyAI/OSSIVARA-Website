@@ -1,0 +1,25 @@
+/* [project]/src/index.css [app-client] (css) */
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+  box-sizing: content-box;
+  white-space: nowrap;
+  vertical-align: middle;
+  direction: ltr;
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *, :before, :after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/*# sourceMappingURL=src_index_css_1igg3k2-ikub5._.single.css.map*/
