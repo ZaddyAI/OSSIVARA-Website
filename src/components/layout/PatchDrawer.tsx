@@ -52,14 +52,14 @@ export function PatchDrawer({ postId, closeDrawer, onSelectPatch }: PatchDrawerP
   return (
     <div
       id="patch-drawer-backdrop"
-      className="fixed inset-0 z-50 bg-dark-surface-container-lowest/75 flex justify-end"
+      className="fixed inset-0 z-50 bg-dark-surface-container-lowest/75 backdrop-blur-sm flex justify-end animate-backdrop-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-title"
       onClick={closeDrawer}
     >
       <div
-        className="w-full lg:w-1/2 h-full bg-light-surface text-light-on-surface flex flex-col border-l border-light-outline-variant"
+        className="w-full lg:w-1/2 h-full bg-light-surface text-light-on-surface flex flex-col border-l border-light-outline-variant shadow-[-24px_0_70px_-30px_rgba(0,0,0,0.55)] animate-drawer-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Top Bar: Copy Link + Close on the top-right */}
@@ -72,16 +72,20 @@ export function PatchDrawer({ postId, closeDrawer, onSelectPatch }: PatchDrawerP
               type="button"
               onClick={handleCopyLink}
               aria-label="Copy patch link"
-              className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary uppercase transition-colors duration-state-change"
+              className="group inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-primary uppercase transition-colors duration-200"
             >
               <span>{copied ? "COPIED" : "COPY LINK"}</span>
-              <Icon name={copied ? "check" : "link"} aria-hidden="true" />
+              <Icon
+                name={copied ? "check" : "link"}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:scale-110 group-active:scale-95"
+              />
             </button>
             <button
               type="button"
               onClick={closeDrawer}
               aria-label="Close changelog drawer"
-              className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface rounded-xs font-headline text-label-md uppercase tracking-wider hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change"
+              className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-surface-container-lowest text-dark-on-surface rounded-xs font-headline text-label-md uppercase tracking-wider transition-all duration-200 hover:bg-dark-primary hover:text-dark-on-primary hover:scale-105 active:scale-95"
             >
               <Icon name="close" aria-hidden="true" />
               <span>CLOSE</span>
@@ -90,8 +94,8 @@ export function PatchDrawer({ postId, closeDrawer, onSelectPatch }: PatchDrawerP
         </div>
 
         {/* Drawer Body */}
-        <div className="p-gutter-xl flex-1 overflow-y-auto flex flex-col gap-gutter-lg">
-          <div className="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-lg">
+        <div key={postId} className="p-gutter-xl flex-1 overflow-y-auto flex flex-col gap-gutter-lg">
+          <div className="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-lg animate-fade-up">
             <span id="drawer-meta" className="font-label text-label-md text-light-primary uppercase">
               {post.meta}
             </span>
@@ -99,23 +103,31 @@ export function PatchDrawer({ postId, closeDrawer, onSelectPatch }: PatchDrawerP
               {post.title}
             </h2>
           </div>
-          <p id="drawer-summary" className="font-body text-body-lg text-light-on-surface">
+          <p id="drawer-summary" className="font-body text-body-lg text-light-on-surface animate-fade-up [animation-delay:80ms]">
             {post.summary}
           </p>
 
           {post.media && post.media.length > 0 && (
-            <MediaViewer items={post.media} collectionName="OSSIVARA V2" />
+            <div className="animate-fade-up [animation-delay:140ms]">
+              <MediaViewer items={post.media} collectionName="OSSIVARA V2" />
+            </div>
           )}
 
           <div id="drawer-sections" className="flex flex-col gap-gutter-lg pt-gutter-sm">
             {post.sections.map((section, si) => (
-              <div key={si}>
+              <div
+                key={si}
+                style={{ animationDelay: `${180 + si * 70}ms` }}
+                className="animate-fade-up"
+              >
                 <h3 className="font-headline text-title-md text-light-on-surface uppercase mb-gutter-xs">
                   {section.heading}
                 </h3>
-                <ul className="list-disc pl-5 space-y-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                <ul className="list-disc pl-5 space-y-gutter-xs font-body text-body-md text-light-on-surface-variant marker:text-light-primary">
                   {section.items.map((item, ii) => (
-                    <li key={ii}>{item}</li>
+                    <li key={ii} className="transition-colors duration-200 hover:text-light-on-surface">
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -130,7 +142,7 @@ export function PatchDrawer({ postId, closeDrawer, onSelectPatch }: PatchDrawerP
             id="drawer-prev-btn"
             onClick={() => !prevDisabled && navigatePatch(CHANGELOG_ORDER[idx - 1])}
             disabled={prevDisabled}
-            className="font-label text-label-md text-light-primary hover:underline disabled:opacity-40 disabled:cursor-not-allowed"
+            className="group font-label text-label-md text-light-primary transition-all duration-200 hover:-translate-x-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-x-0"
           >
             ← Previous update
           </button>
@@ -139,7 +151,7 @@ export function PatchDrawer({ postId, closeDrawer, onSelectPatch }: PatchDrawerP
             id="drawer-next-btn"
             onClick={() => !nextDisabled && navigatePatch(CHANGELOG_ORDER[idx + 1])}
             disabled={nextDisabled}
-            className="font-label text-label-md text-light-primary hover:underline disabled:opacity-40 disabled:cursor-not-allowed"
+            className="group font-label text-label-md text-light-primary transition-all duration-200 hover:translate-x-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-x-0"
           >
             Next update →
           </button>

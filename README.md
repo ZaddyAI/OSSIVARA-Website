@@ -19,7 +19,7 @@ npm run start   # run built server
 - Right-side changelog drawer with URL routing (`/patchname`) and copy-link
 - Scroll-spy left rail navigation
 - Floating back-to-top button
-- Dark theme with teal accent (#38d6c8)
+- Dark theme with primary accent (#4cd6fb)
 
 ## Project Structure (minimal)
 

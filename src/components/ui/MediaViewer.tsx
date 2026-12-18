@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import Icon from "@/components/ui/Icon";
 
 export type MediaType = "image" | "video" | "audio";
@@ -729,28 +730,34 @@ export function MediaViewer({
     <>
       {renderViewer(false)}
 
-      {expanded && (
-        <div
-          className="fixed inset-0 z-50 bg-dark-surface-container-lowest/95 backdrop-blur-sm flex items-center justify-center p-gutter-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.title}
-          onClick={() => setExpanded(false)}
-        >
-          {renderViewer(true)}
-        </div>
-      )}
+      {expanded &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[100] bg-dark-surface-container-lowest/95 backdrop-blur-sm flex items-center justify-center p-gutter-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title}
+            onClick={() => setExpanded(false)}
+          >
+            {renderViewer(true)}
+          </div>,
+          document.body
+        )}
 
-      {downloadToast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container border border-dark-primary text-dark-on-surface font-label text-label-md shadow-lg flex items-center gap-gutter-xs"
-        >
-          <Icon name="download" size="small" className="text-dark-primary" />
-          <span>{downloadToast}</span>
-        </div>
-      )}
+      {downloadToast &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container border border-dark-primary text-dark-on-surface font-label text-label-md shadow-lg flex items-center gap-gutter-xs"
+          >
+            <Icon name="download" size="small" className="text-dark-primary" />
+            <span>{downloadToast}</span>
+          </div>,
+          document.body
+        )}
     </>
   );
 }
