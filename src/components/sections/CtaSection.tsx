@@ -1,10 +1,8 @@
 "use client";
 
-import { GITHUB } from "@/lib/constants";
-
 export function CtaSection() {
   return (
-    <section id="cta" className="max-w-7xl mx-auto px-gutter-xl py-section border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+    <section id="cta" className="max-w-7xl mx-auto mb-gutter-xl sm:mb-section px-gutter-xl py-section border-b border-dark-outline-variant bg-dark-surface-container-lowest">
       <div className="max-w-2xl mx-auto text-center">
         <h2 className="font-display text-display-md text-dark-on-surface mb-gutter-md">Start making AI Shorts with V2</h2>
         <p className="font-body text-body-lg text-dark-on-surface-variant mb-gutter-xl max-w-prose mx-auto">
@@ -12,12 +10,10 @@ export function CtaSection() {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-gutter-md">
           <a
-            href={GITHUB}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/docs"
             className="inline-flex items-center justify-center min-h-10 px-gutter-lg py-gutter-sm bg-dark-primary text-dark-on-primary rounded-xs font-headline text-label-lg uppercase tracking-wider hover:bg-dark-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
           >
-            Get Started on GitHub
+            Read the Docs
           </a>
           <a
             href="#demos"

@@ -3,7 +3,7 @@
 import { Header } from "@/components/layout/Header";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { FloatingBackToTop } from "@/components/layout/FloatingBackToTop";
-import { GITHUB, PACKS, PARTS, STEPS, STUDIO_TREE } from "@/lib/constants";
+import { PACKS, PARTS, STEPS, STUDIO_TREE } from "@/lib/constants";
 
 const CLI_COMMANDS = [
   { cmd: "python3 studio.py list", desc: "Show all packs and films in the studio." },
@@ -42,14 +42,6 @@ export default function DocsPage() {
             assembly.
           </p>
           <div className="flex flex-wrap gap-gutter-md pt-gutter-sm">
-            <a
-              href={GITHUB}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-dark-primary text-dark-on-primary rounded-xs font-headline text-label-lg uppercase tracking-wider hover:bg-dark-primary-container transition-colors duration-state-change"
-            >
-              View OSSIVARA-V2 on GitHub
-            </a>
             <a
               href="/#how-it-works"
               className="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface rounded-xs font-headline text-label-lg uppercase tracking-wider hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change"
