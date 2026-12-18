@@ -86,6 +86,17 @@ function sliderStyle(percent: number): CSSProperties {
   return { "--media-progress": `${clamped}%` } as CSSProperties;
 }
 
+/** Circular progress indicator shown while media is buffering or loading. */
+function LoadingSpinner({ className = "" }: { className?: string }) {
+  return (
+    <span
+      role="status"
+      aria-label="Loading media"
+      className={`inline-block rounded-full border-2 border-dark-outline-variant border-t-dark-primary animate-spin ${className}`}
+    />
+  );
+}
+
 export function MediaViewer({
   items,
   collectionName = "OSSIVARA V2",
@@ -100,6 +111,7 @@ export function MediaViewer({
   const inlineMediaRef = useRef<HTMLMediaElement | null>(null);
   const expandedMediaRef = useRef<HTMLMediaElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
+  const imageRef = useRef<HTMLImageElement | null>(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -111,6 +123,7 @@ export function MediaViewer({
   const [srtCues, setSrtCues] = useState<SrtCue[]>([]);
   const [centerVisible, setCenterVisible] = useState(true);
   const [volumeOpen, setVolumeOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const volumeControlRef = useRef<HTMLDivElement | null>(null);
   const pointerTypeRef = useRef<string>("mouse");
@@ -169,6 +182,7 @@ export function MediaViewer({
     if (lastItemIdRef.current !== activeItem?.id) {
       lastItemIdRef.current = activeItem?.id;
       setIsPlaying(false);
+      setIsLoading(true);
       setCurrentTime(0);
       setDuration(0);
       all.forEach((el) => {
@@ -204,6 +218,15 @@ export function MediaViewer({
     // View switches are handled by the sync effect below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeItem?.id, isPlaying, volume, isMuted]);
+
+  // Images that are already complete (e.g. from cache) should never leave the
+  // loading spinner visible after an item switch.
+  useEffect(() => {
+    if (mediaType !== "image") return;
+    const img = imageRef.current;
+    if (img?.complete && img.naturalWidth > 0) setIsLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeItem?.id, mediaType]);
 
   // When switching between the inline and expanded viewer, move the position
   // and playback state over to the newly active element.
@@ -322,7 +345,30 @@ export function MediaViewer({
   };
 
   const handleMediaPause = (el: HTMLMediaElement) => {
-    if (el === getActiveMedia()) setIsPlaying(false);
+    if (el === getActiveMedia()) {
+      setIsPlaying(false);
+      setIsLoading(false);
+    }
+  };
+
+  const handleMediaLoadStart = (el: HTMLMediaElement) => {
+    if (el === getActiveMedia()) setIsLoading(true);
+  };
+
+  const handleMediaLoaded = (el: HTMLMediaElement) => {
+    if (el === getActiveMedia()) setIsLoading(false);
+  };
+
+  const handleMediaWaiting = (el: HTMLMediaElement) => {
+    if (el === getActiveMedia()) setIsLoading(true);
+  };
+
+  const handleMediaPlaying = (el: HTMLMediaElement) => {
+    if (el === getActiveMedia()) setIsLoading(false);
+  };
+
+  const handleMediaSeeking = (el: HTMLMediaElement) => {
+    if (el === getActiveMedia() && el.readyState < 3) setIsLoading(true);
   };
 
   const handleTimeUpdate = (el: HTMLMediaElement) => {
@@ -332,6 +378,7 @@ export function MediaViewer({
   const handleEnded = (el: HTMLMediaElement) => {
     if (el !== getActiveMedia()) return;
     setIsPlaying(false);
+    setIsLoading(false);
     setCurrentTime(el.duration || 0);
   };
 
@@ -460,11 +507,21 @@ export function MediaViewer({
         {/* Media Renderer */}
         <div className="relative flex-1 min-h-0 flex items-center justify-center p-gutter-xs sm:p-gutter-md">
           {mediaType === "image" && (
-            <img
-              src={activeItem.src}
-              alt={activeItem.title}
-              className="max-w-full max-h-full object-contain transition-opacity duration-state-change"
-            />
+            <>
+              <img
+                ref={imageRef}
+                src={activeItem.src}
+                alt={activeItem.title}
+                onLoad={() => setIsLoading(false)}
+                onError={() => setIsLoading(false)}
+                className="max-w-full max-h-full object-contain transition-opacity duration-state-change"
+              />
+              {isLoading && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <LoadingSpinner className="w-10 h-10 sm:w-12 sm:h-12" />
+                </div>
+              )}
+            </>
           )}
 
           {mediaType === "video" && (
@@ -480,20 +537,36 @@ export function MediaViewer({
                 playsInline
                 preload="metadata"
                 onClick={togglePlay}
+                onLoadStart={(e) => handleMediaLoadStart(e.currentTarget)}
+                onLoadedMetadata={(e) => {
+                  setDuration(e.currentTarget.duration);
+                  handleMediaLoaded(e.currentTarget);
+                }}
+                onCanPlay={(e) => handleMediaLoaded(e.currentTarget)}
+                onPlaying={(e) => handleMediaPlaying(e.currentTarget)}
+                onWaiting={(e) => handleMediaWaiting(e.currentTarget)}
+                onSeeking={(e) => handleMediaSeeking(e.currentTarget)}
+                onSeeked={(e) => handleMediaLoaded(e.currentTarget)}
+                onStalled={(e) => handleMediaWaiting(e.currentTarget)}
+                onError={(e) => handleMediaLoaded(e.currentTarget)}
                 onPlay={(e) => handleMediaPlay(e.currentTarget)}
                 onPause={(e) => handleMediaPause(e.currentTarget)}
                 onTimeUpdate={(e) => handleTimeUpdate(e.currentTarget)}
-                onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
                 onDurationChange={(e) => setDuration(e.currentTarget.duration)}
                 onEnded={(e) => handleEnded(e.currentTarget)}
                 className="max-w-full max-h-full object-contain cursor-pointer"
               />
+              {isLoading && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <LoadingSpinner className="w-10 h-10 sm:w-12 sm:h-12" />
+                </div>
+              )}
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause video" : "Play video"}
                 className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-dark-surface-container-lowest/85 backdrop-blur-sm text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:border-dark-primary hover:text-dark-primary transition-all duration-300 ${
-                  centerVisible
+                  centerVisible && !isLoading
                     ? "opacity-100 scale-100"
                     : "opacity-0 scale-90 pointer-events-none"
                 }`}
@@ -520,16 +593,31 @@ export function MediaViewer({
                 }}
                 src={activeItem.src}
                 preload="metadata"
+                onLoadStart={(e) => handleMediaLoadStart(e.currentTarget)}
+                onLoadedMetadata={(e) => {
+                  setDuration(e.currentTarget.duration);
+                  handleMediaLoaded(e.currentTarget);
+                }}
+                onCanPlay={(e) => handleMediaLoaded(e.currentTarget)}
+                onPlaying={(e) => handleMediaPlaying(e.currentTarget)}
+                onWaiting={(e) => handleMediaWaiting(e.currentTarget)}
+                onSeeking={(e) => handleMediaSeeking(e.currentTarget)}
+                onSeeked={(e) => handleMediaLoaded(e.currentTarget)}
+                onStalled={(e) => handleMediaWaiting(e.currentTarget)}
+                onError={(e) => handleMediaLoaded(e.currentTarget)}
                 onPlay={(e) => handleMediaPlay(e.currentTarget)}
                 onPause={(e) => handleMediaPause(e.currentTarget)}
                 onTimeUpdate={(e) => handleTimeUpdate(e.currentTarget)}
-                onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
                 onDurationChange={(e) => setDuration(e.currentTarget.duration)}
                 onEnded={(e) => handleEnded(e.currentTarget)}
               />
               <div className="flex flex-col items-center justify-center gap-gutter-md text-center px-gutter-lg">
                 <div className="w-20 h-20 rounded-full bg-dark-surface-container border border-dark-outline-variant flex items-center justify-center text-dark-primary">
-                  <Icon name="graphic_eq" size="extra" />
+                  {isLoading ? (
+                    <LoadingSpinner className="w-9 h-9" />
+                  ) : (
+                    <Icon name="graphic_eq" size="extra" />
+                  )}
                 </div>
                 <div className="flex flex-col gap-gutter-xs">
                   <span className="font-title text-title-lg text-dark-on-surface">{activeItem.title}</span>
