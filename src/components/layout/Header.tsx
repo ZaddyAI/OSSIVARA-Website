@@ -3,6 +3,22 @@
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
 
+function LogoMark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect width="32" height="32" rx="8" fill="#0b1520" />
+      <circle cx="16" cy="16" r="7" fill="none" stroke="#38d6c8" strokeWidth="2.5" />
+    </svg>
+  );
+}
+
 const NAV_LINKS = [
   { href: "/#demos", label: "Demos" },
   { href: "/#how-it-works", label: "How It Works" },
@@ -20,9 +36,10 @@ export function Header() {
     <>
       <header className="w-full border-b border-dark-outline-variant bg-dark-surface/95 backdrop-blur-sm sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-gutter-md sm:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md sm:gap-gutter-lg">
-          <a href="/#hero" className="flex items-center gap-gutter-sm shrink-0">
-            <span className="font-headline text-title-md text-dark-on-surface tracking-widest uppercase">OSSIVARA</span>
-            <span className="inline-flex items-center px-gutter-sm py-gutter-xs bg-dark-secondary-container text-dark-primary rounded-xs font-label text-label-md">
+          <a href="/#hero" className="flex items-center gap-gutter-sm shrink-0" aria-label="OSSIVARA home">
+            <LogoMark className="md:hidden" />
+            <span className="hidden md:inline font-headline text-title-md text-dark-on-surface tracking-widest uppercase">OSSIVARA</span>
+            <span className="hidden md:inline-flex items-center px-gutter-sm py-gutter-xs bg-dark-secondary-container text-dark-primary rounded-xs font-label text-label-md">
               <span>V2 · v0.1.0</span>
             </span>
           </a>
@@ -68,9 +85,14 @@ export function Header() {
           aria-label="Mobile navigation"
         >
           <div className="h-16 px-gutter-md border-b border-dark-outline-variant flex items-center justify-between shrink-0">
-            <span className="font-headline text-title-md text-dark-on-surface tracking-widest uppercase">
-              OSSIVARA
-            </span>
+            <a
+              href="/#hero"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="OSSIVARA home"
+              className="inline-flex items-center"
+            >
+              <LogoMark />
+            </a>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
@@ -82,14 +104,17 @@ export function Header() {
           </div>
 
           <nav className="flex-1 overflow-y-auto px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.map((link, index) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-gutter-sm border-b border-dark-outline-variant font-headline text-title-md uppercase tracking-wider text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change"
+                className="group flex items-center gap-gutter-md py-gutter-sm border-b border-dark-outline-variant font-headline text-title-md uppercase tracking-wider text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change"
               >
-                {link.label}
+                <span className="font-label text-label-md text-dark-primary tabular-nums shrink-0">
+                  {String(index + 1).padStart(2, "0")}.
+                </span>
+                <span>{link.label}</span>
               </a>
             ))}
           </nav>

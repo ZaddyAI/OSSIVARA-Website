@@ -17,6 +17,123 @@
   vertical-align: middle;
 }
 
+/* Themed media sliders (playback progress + volume level) */
+.media-range {
+  --media-accent: #00677d;
+  --media-track: #d8e5ea;
+  --media-thumb-ring: #f5fafd;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--media-accent) 0%,
+    var(--media-accent) var(--media-progress, 0%),
+    var(--media-track) var(--media-progress, 0%),
+    var(--media-track) 100%
+  );
+  outline: none;
+}
+
+.dark .media-range {
+  --media-accent: #38d6c8;
+  --media-track: #303638;
+  --media-thumb-ring: #0e1416;
+}
+
+.media-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+}
+
+.media-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: var(--media-accent);
+  border: 2px solid var(--media-thumb-ring);
+  box-shadow: 0 0 0 1px var(--media-accent);
+  transition: transform 100ms ease-out;
+}
+
+.media-range:hover::-webkit-slider-thumb,
+.media-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.media-range::-moz-range-track {
+  height: 4px;
+  background: transparent;
+}
+
+.media-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--media-accent);
+  border: 2px solid var(--media-thumb-ring);
+  box-shadow: 0 0 0 1px var(--media-accent);
+}
+
+.media-range:focus-visible {
+  outline: 2px solid var(--media-accent);
+  outline-offset: 4px;
+}
+
+/* Vertical variant used by the volume popover (fills bottom -> top) */
+.media-range-vertical {
+  width: 5rem;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+/* Themed scrollbar thumb + track (light default, dark theme overrides) */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #00677d;
+    border: 0;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00b4d8;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #38d6c8;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #4cd6fb;
+  }
+}
+
+/* Firefox fallback (uses standard properties; webkit engines ignore this) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #00677d transparent;
+  }
+
+  html.dark {
+    scrollbar-color: #38d6c8 transparent;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

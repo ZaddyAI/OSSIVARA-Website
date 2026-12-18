@@ -2,8 +2,6 @@
  * Edit titles, copy, links, pack lists and changelog entries here.
  */
 
-export const GITHUB = '';
-
 /* ---------- Types ---------- */
 export interface Section {
   id: string;

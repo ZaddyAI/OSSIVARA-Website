@@ -1,7 +1,5 @@
 "use client";
 
-import { GITHUB } from "@/lib/constants";
-
 export function FooterSection() {
   return (
     <footer className="bg-dark-surface-container-lowest border-t border-dark-outline-variant">
