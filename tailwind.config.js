@@ -133,6 +133,50 @@ export default {
         'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
         'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
       },
+      keyframes: {
+        'fade-up': {
+          '0%': { opacity: '0', transform: 'translateY(24px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'scale-in': {
+          '0%': { opacity: '0', transform: 'scale(0.95)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        'float-slow': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+          '50%': { transform: 'translate3d(0, -18px, 0)' },
+        },
+        'glow-pulse': {
+          '0%, 100%': { opacity: '0.25', transform: 'scale(1)' },
+          '50%': { opacity: '0.55', transform: 'scale(1.08)' },
+        },
+        'drawer-in': {
+          '0%': { transform: 'translateX(100%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
+        'backdrop-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'blink': {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
+        },
+      },
+      animation: {
+        'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards',
+        'fade-in': 'fade-in 0.5s ease-out backwards',
+        'scale-in': 'scale-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards',
+        'float-slow': 'float-slow 9s ease-in-out infinite',
+        'glow-pulse': 'glow-pulse 7s ease-in-out infinite',
+        'drawer-in': 'drawer-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards',
+        'backdrop-in': 'backdrop-in 0.25s ease-out backwards',
+        'blink': 'blink 1.1s steps(1) infinite',
+      },
     },
   },
   plugins: [],
