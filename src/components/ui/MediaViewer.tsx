@@ -247,7 +247,7 @@ export function MediaViewer({
       }
     }
     if (isPlaying) {
-      active.play().catch(() => {});
+      active.play().catch(() => { });
     } else {
       active.pause();
     }
@@ -265,7 +265,7 @@ export function MediaViewer({
       .then((text) => {
         if (!cancelled && text) setSrtCues(parseSrt(text));
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       cancelled = true;
     };
@@ -431,17 +431,6 @@ export function MediaViewer({
     });
   };
 
-  const handleFullscreen = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const target = getActiveMedia() || frameRef.current;
-    if (!target) return;
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    } else if (target.requestFullscreen) {
-      target.requestFullscreen().catch(() => {});
-    }
-  };
-
   if (!activeItem) return null;
 
   const isFirst = safeIndex === 0;
@@ -468,11 +457,11 @@ export function MediaViewer({
         onPointerLeave={
           mediaType === "video"
             ? () => {
-                if (isPlaying) {
-                  clearCenterTimer();
-                  centerTimerRef.current = window.setTimeout(() => setCenterVisible(false), 600);
-                }
+              if (isPlaying) {
+                clearCenterTimer();
+                centerTimerRef.current = window.setTimeout(() => setCenterVisible(false), 600);
               }
+            }
             : undefined
         }
         onTouchStart={(e) => {
@@ -488,9 +477,8 @@ export function MediaViewer({
           }
           touchStartX.current = null;
         }}
-        className={`relative w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between ${
-          isExpandedMode ? "flex-1 min-h-0" : "h-[240px] sm:h-[360px] md:h-[460px]"
-        }`}
+        className={`relative w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md overflow-hidden flex flex-col justify-between ${isExpandedMode ? "flex-1 min-h-0" : "h-[240px] sm:h-[360px] md:h-[460px]"
+          }`}
       >
         {/* Top-right close button (expanded mode) */}
         {isExpandedMode && (
@@ -565,11 +553,10 @@ export function MediaViewer({
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause video" : "Play video"}
-                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-dark-surface-container-lowest/85 backdrop-blur-sm text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:border-dark-primary hover:text-dark-primary transition-all duration-300 ${
-                  centerVisible && !isLoading
-                    ? "opacity-100 scale-100"
-                    : "opacity-0 scale-90 pointer-events-none"
-                }`}
+                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-dark-surface-container-lowest/85 backdrop-blur-sm text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:border-dark-primary hover:text-dark-primary transition-all duration-300 ${centerVisible && !isLoading
+                  ? "opacity-100 scale-100"
+                  : "opacity-0 scale-90 pointer-events-none"
+                  }`}
               >
                 <Icon name={isPlaying ? "pause" : "play_arrow"} size="large" fill />
               </button>
@@ -639,8 +626,8 @@ export function MediaViewer({
         </div>
       </div>
 
-      {/* 2. Bottom Control Bar (Bottom radius rectangle bar) */}
-      <div className="bg-dark-surface-container border border-dark-outline-variant rounded-full px-gutter-sm sm:px-gutter-md py-gutter-xs sm:py-gutter-sm flex items-center gap-gutter-xs sm:gap-gutter-sm">
+      {/* 2. Bottom Control Bar */}
+      <div className="bg-dark-surface-container/95 border border-dark-outline-variant rounded-2xl sm:rounded-3xl px-gutter-sm sm:px-gutter-md py-gutter-sm sm:py-gutter-md backdrop-blur-md flex items-center gap-gutter-xs sm:gap-gutter-sm">
         {/* A. Previous Button */}
         <button
           type="button"
@@ -689,82 +676,80 @@ export function MediaViewer({
               <span className="font-label text-label-sm text-dark-on-surface-variant tabular-nums shrink-0 hidden sm:inline">
                 {formatTime(currentTime)} / {formatTime(duration)}
               </span>
-              <div
-                ref={volumeControlRef}
-                onPointerDown={(e) => {
-                  pointerTypeRef.current = e.pointerType || "mouse";
+            <div
+              ref={volumeControlRef}
+              onPointerDown={(e) => {
+                pointerTypeRef.current = e.pointerType || "mouse";
+              }}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setVolumeOpen(true);
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === "mouse") setVolumeOpen(false);
+              }}
+              className="relative flex items-center shrink-0"
+            >
+              <button
+                type="button"
+                onClick={handleVolumeClick}
+                onFocus={(e) => {
+                  if (e.currentTarget.matches(":focus-visible")) setVolumeOpen(true);
                 }}
-                onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse") setVolumeOpen(true);
+                onBlur={(e) => {
+                  if (!volumeControlRef.current?.contains(e.relatedTarget as Node | null)) {
+                    setVolumeOpen(false);
+                  }
                 }}
-                onPointerLeave={(e) => {
-                  if (e.pointerType === "mouse") setVolumeOpen(false);
-                }}
-                className="relative flex items-center shrink-0"
+                aria-label={isMuted || volume === 0 ? "Unmute" : "Mute"}
+                aria-haspopup="true"
+                aria-expanded={volumeOpen}
+                className="text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change shrink-0 inline-flex items-center justify-center"
               >
-                <button
-                  type="button"
-                  onClick={handleVolumeClick}
-                  onFocus={(e) => {
-                    if (e.currentTarget.matches(":focus-visible")) setVolumeOpen(true);
-                  }}
-                  onBlur={(e) => {
-                    if (!volumeControlRef.current?.contains(e.relatedTarget as Node | null)) {
-                      setVolumeOpen(false);
-                    }
-                  }}
-                  aria-label={isMuted || volume === 0 ? "Unmute" : "Mute"}
-                  aria-haspopup="true"
-                  aria-expanded={volumeOpen}
-                  className="text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change shrink-0 inline-flex items-center justify-center"
-                >
-                  <Icon name={volumeIcon} size="small" />
-                </button>
+                <Icon name={volumeIcon} size="small" />
+              </button>
 
-                {/* Vertical volume level popover: hover on desktop, tap on touch */}
-                <div
-                  className={`volume-popover absolute bottom-full left-1/2 -translate-x-1/2 z-30 pb-gutter-xs transition-all duration-150 ${
-                    volumeOpen
-                      ? "opacity-100 visible translate-y-0 pointer-events-auto"
-                      : "opacity-0 invisible translate-y-1 pointer-events-none"
+              {/* Vertical volume level popover: hover on desktop, tap on touch */}
+              <div
+                className={`volume-popover absolute bottom-full left-1/2 -translate-x-1/2 z-30 pb-gutter-xs transition-all duration-150 ${volumeOpen
+                  ? "opacity-100 visible translate-y-0 pointer-events-auto"
+                  : "opacity-0 invisible translate-y-1 pointer-events-none"
                   }`}
-                >
-                  <div className="flex flex-col items-center gap-gutter-xs px-gutter-xs py-gutter-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant shadow-lg">
-                    <div className="relative w-5 h-20 flex items-center justify-center">
-                      <input
-                        type="range"
-                        min={0}
-                        max={1}
-                        step={0.01}
-                        value={effectiveVolume}
-                        onChange={handleVolumeChange}
-                        aria-label="Volume"
-                        aria-orientation="vertical"
-                        aria-valuetext={`${Math.round(effectiveVolume * 100)}%`}
-                        title={`Volume ${Math.round(effectiveVolume * 100)}%`}
-                        className="media-range media-range-vertical cursor-pointer touch-none"
-                        style={sliderStyle(effectiveVolume * 100)}
-                      />
-                    </div>
-                    <span className="font-label text-label-sm text-dark-on-surface-variant tabular-nums text-center w-8">
-                      {Math.round(effectiveVolume * 100)}%
-                    </span>
+              >
+                <div className="flex flex-col items-center gap-gutter-xs px-gutter-xs py-gutter-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant shadow-lg">
+                  <div className="relative w-5 h-20 flex items-center justify-center">
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.01}
+                      value={effectiveVolume}
+                      onChange={handleVolumeChange}
+                      aria-label="Volume"
+                      aria-orientation="vertical"
+                      aria-valuetext={`${Math.round(effectiveVolume * 100)}%`}
+                      title={`Volume ${Math.round(effectiveVolume * 100)}%`}
+                      className="media-range media-range-vertical cursor-pointer touch-none"
+                      style={sliderStyle(effectiveVolume * 100)}
+                    />
                   </div>
+                  <span className="font-label text-label-sm text-dark-on-surface-variant tabular-nums text-center w-8">
+                    {Math.round(effectiveVolume * 100)}%
+                  </span>
                 </div>
               </div>
-              {(activeItem.srtSrc || activeItem.caption) && (
-                <button
-                  type="button"
-                  onClick={() => setShowCaptions((prev) => !prev)}
-                  aria-label={showCaptions ? "Turn captions off" : "Turn captions on"}
-                  aria-pressed={showCaptions}
-                  className={`transition-colors duration-state-change shrink-0 ${
-                    showCaptions ? "text-dark-primary" : "text-dark-on-surface-variant hover:text-dark-on-surface"
+            </div>
+            {(activeItem.srtSrc || activeItem.caption) && (
+              <button
+                type="button"
+                onClick={() => setShowCaptions((prev) => !prev)}
+                aria-label={showCaptions ? "Turn captions off" : "Turn captions on"}
+                aria-pressed={showCaptions}
+                className={`transition-colors duration-state-change shrink-0 ${showCaptions ? "text-dark-primary" : "text-dark-on-surface-variant hover:text-dark-on-surface"
                   }`}
-                >
-                  <Icon name="closed_caption" size="small" fill={showCaptions} />
-                </button>
-              )}
+              >
+                <Icon name="closed_caption" size="small" fill={showCaptions} />
+              </button>
+            )}
             </div>
           ) : (
             <div className="min-w-0 flex-1 flex items-center gap-gutter-xs">
