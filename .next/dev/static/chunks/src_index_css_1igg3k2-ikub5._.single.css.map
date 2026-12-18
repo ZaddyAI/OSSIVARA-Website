@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/src/index.css"],"sourcesContent":["@import url(\"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap\");\n@import url(\"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block\");\n\n.material-symbols-outlined,\n.material-symbols-rounded,\n.material-symbols-sharp,\n.material-icons {\n  display: inline-block;\n  width: 1em;\n  height: 1em;\n  line-height: 1 !important;\n  box-sizing: content-box;\n  overflow: hidden;\n  white-space: nowrap;\n  direction: ltr;\n  vertical-align: middle;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  html {\n    scroll-behavior: auto !important;\n  }\n\n  *,\n  *::before,\n  *::after {\n    transition-duration: 0.01ms !important;\n    animation-duration: 0.01ms !important;\n  }\n}"],"names":[],"mappings":"AAGA;;;;;;;;;;;;AAeA;EACE;;;;EAIA"}}]
-}
